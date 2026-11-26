@@ -272,136 +272,18 @@ ui <-  function(Encrypted.app, TechnicianEmail = "zhangyongchao@nibs.ac.cn", Tec
 
   body = dashboardBody(
     shinyjs::useShinyjs(),
+    # Shared styles and client-side helpers come from SeuratExplorer, so this
+    # app cannot fall behind the styles it renders with. Only server-specific
+    # additions live below.
+    SeuratExplorer::explorer_global_css(),
     tags$head(
       tags$style(HTML("
-        /* Global font optimization */
-        body {
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        }
-
-        /* Header title: fit the full app name without clipping */
+        /* Server-specific additions on top of explorer_global_css() */
         .main-header .logo {
           font-size: 16px;
           white-space: nowrap;
         }
 
-        /* Sidebar menu: compact spacing */
-        .sidebar-menu .treeview-menu li a {
-          white-space: nowrap;
-          padding: 4px 5px 4px 12px !important;
-        }
-
-        /* Optimize box style - keep default background */
-        .box {
-          border-radius: 6px;
-          box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-          transition: box-shadow 0.2s ease;
-        }
-
-        .box:hover {
-          box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-        }
-
-        .box.box-solid .box-title {
-          font-weight: 600;
-        }
-
-        /* Information boxes: tighten the gap to the content below.
-           Mirrors the rule in SeuratExplorer: AdminLTE gives .box a 20px
-           bottom margin which left a visibly large gap under the hints. */
-        #degs-info-box,
-        #topgenes-info-box,
-        #featuresummary-info-box,
-        #featurecorrelation-info-box,
-        #clustercolors-info-box,
-        #exportdata-info-box {
-          margin-bottom: 8px !important;
-        }
-
-        #degs-info-box > .box,
-        #topgenes-info-box > .box,
-        #featuresummary-info-box > .box,
-        #featurecorrelation-info-box > .box,
-        #clustercolors-info-box > .box,
-        #exportdata-info-box > .box {
-          margin-bottom: 0 !important;
-        }
-
-        /* Optimize button style */
-        .btn {
-          border-radius: 6px;
-          font-weight: 500;
-          transition: all 0.2s ease;
-        }
-
-        .btn:hover {
-          box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-        }
-
-        /* Modal Dialog Styles */
-        .modal-content {
-          border-radius: 8px;
-          box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-
-        .modal-header {
-          border-radius: 8px 8px 0 0;
-          padding: 16px 20px;
-        }
-
-        .modal-body {
-          padding: 20px;
-        }
-
-        .modal-footer {
-          border-top: 1px solid #dee2e6;
-          padding: 16px 20px;
-        }
-
-        .modal-footer .btn {
-          border-radius: 6px;
-          padding: 8px 16px;
-          font-weight: 500;
-        }
-
-        /* Collapsible parameter group styles (inherited from SeuratExplorer) */
-        summary::-webkit-details-marker,
-        summary::marker {
-          display: none;
-        }
-
-        .param-group-chevron {
-          transition: transform 0.3s ease;
-          display: inline-block;
-        }
-
-        details:not([open]) .param-group-chevron {
-          transform: rotate(-90deg);
-        }
-
-        /* Accessibility: AA text tokens and fixed shinydashboard surfaces */
-        :root {
-          --se-primary: #2563EB;
-          --se-primary-text: #1D4ED8;
-          --se-muted-text: #5C636A;
-        }
-
-        .skin-blue .main-header .navbar,
-        .skin-blue .main-header .logo,
-        .skin-blue .main-header .logo:hover {
-          background-color: #256b8e !important;
-        }
-
-        .sidebar-menu .treeview-menu > li > a {
-          color: #c4d1d8 !important;
-        }
-
-        .box.box-solid.box-primary > .box-header {
-          background-color: #256b8e !important;
-        }
-
-        .label-info,
-        .badge-info,
         .label-primary {
           background-color: #0e7490 !important;
           color: #fff !important;
@@ -409,37 +291,6 @@ ui <-  function(Encrypted.app, TechnicianEmail = "zhangyongchao@nibs.ac.cn", Tec
 
         .label-success {
           background-color: #047857 !important;
-          color: #fff !important;
-        }
-
-        .sidebar-menu .label-info {
-          font-size: 10px !important;
-          padding: 2px 4px !important;
-        }
-
-        .btn-primary,
-        .btn-primary:visited {
-          background-color: #256b8e !important;
-          border-color: #256b8e !important;
-          color: #fff !important;
-        }
-
-        /* actionButton wraps its label in .action-label. Do not paint that
-           inner span: it must stay transparent over the button surface. */
-        .btn-primary .action-label,
-        .btn-primary a {
-          background-color: transparent !important;
-          color: #fff !important;
-        }
-
-        .btn-info {
-          background-color: #0e7490 !important;
-          border-color: #0e7490 !important;
-          color: #fff !important;
-        }
-
-        .btn-info .action-label {
-          background-color: transparent !important;
           color: #fff !important;
         }
 
@@ -453,174 +304,29 @@ ui <-  function(Encrypted.app, TechnicianEmail = "zhangyongchao@nibs.ac.cn", Tec
           color: #fff !important;
         }
 
-        .btn-warning,
-        .btn-warning:visited {
-          background-color: #B45309 !important;
-          border-color: #B45309 !important;
-          color: #fff !important;
-        }
-
-        .btn-warning .action-label,
-        .btn-warning a {
-          background-color: transparent !important;
-          color: #fff !important;
-        }
-
-        .content-wrapper a {
-          color: var(--se-primary-text);
-        }
-
-        #ClusterColorClearSaved {
-          color: #B42318 !important;
-          min-height: 24px;
-          line-height: 24px;
-          padding: 4px 0;
-        }
-
-        .bootstrap-select .filter-option-inner-inner,
-        .bootstrap-select .bs-placeholder,
-        .selectize-control .bs-placeholder,
-        .selectize-control .filter-option-inner-inner,
-        .selectize-control .selectized {
-          color: var(--se-muted-text) !important;
-        }
-
-        input[id$='-selectized'] {
-          min-width: 24px !important;
-          min-height: 24px !important;
-        }
-
-        .box-tools .btn-box-tool {
-          min-width: 28px;
-          min-height: 28px;
-          padding: 3px 4px;
-        }
-
         .btn-xs {
           min-height: 24px;
           padding-top: 3px;
           padding-bottom: 3px;
         }
 
-        .box-body details > summary {
-          min-height: 32px;
-          padding: 4px 0;
-        }
-
-        .param-group-summary:focus-visible {
-          outline: 2px solid #1D4ED8;
-          outline-offset: 2px;
-          border-radius: 4px;
-        }
-
-        .selectize-control .selectize-input {
-          min-height: 32px;
-        }
-
-        .form-control,
-        .form-control:disabled,
-        .form-control[readonly] {
-          color: #495057;
-        }
-
-        .form-control::placeholder {
-          color: var(--se-muted-text) !important;
-          opacity: 1;
-        }
-
-        /* Inherited SeuratExplorer body UI may carry older inline accents.
-           Map those text colours to AA tones without changing borders. */
-        [style*='color: #10b981'] { color: #047857 !important; }
-        [style*='color: #3b82f6'] { color: #1D4ED8 !important; }
-        [style*='color: #f59e0b'] { color: #B45309 !important; }
-        [style*='color: #ec4899'] { color: #BE185D !important; }
-        [style*='color: #8b5cf6'] { color: #6D28D9 !important; }
-        [style*='color: #6c757d'] { color: #5C636A !important; }
-        [style*='color: #06b6d4'] { color: #0E7490 !important; }
-
-        /* Keep native checkbox/radio sizing: Bootstrap positions the input
-           with a negative margin, so enlarging it overlaps the label text. */
-        .checkbox,
-        .radio {
-          min-height: 24px;
-        }
-
-        .checkbox label,
-        .radio label {
-          min-height: 24px;
-          line-height: 24px;
-        }
-
-        /* Responsive optimization */
-        @media (max-width: 768px) {
-          .content-wrapper {
-            padding: 10px;
-          }
-
-          .box {
-            margin-bottom: 10px;
-          }
+        /* shinymanager::secure_app() puts its floating action button in the
+           bottom-right corner: a 48px main button plus 40px items that unfold
+           upwards along the right edge. Move the shared show-hints toggle to
+           the left of that column, at the same baseline, so it never covers
+           the FAB or its expanded menu (logout etc.). */
+        body .se-hint-toggle {
+          right: 96px;
+          bottom: 18px;
+          /* Stay below the FAB layer (z-index 1040): if the expanded menu or a
+             label ever reaches this spot, the FAB keeps the click. */
+          z-index: 1030;
         }
       "))
     ),
     div(class= "tab-content", tab_list),
-    # to hide how many notifications in shinydashboard::dropdownMenu(), refer to:https://stackoverflow.com/questions/65915414/alter-dropdown-menu-in-shiny
-    tags$script(HTML("document.querySelector('body > div.wrapper > header > nav > div > ul > li > a > span').style.visibility = 'hidden';")),
-    tags$script(HTML("
-      (function() {
-        document.documentElement.lang = 'en';
-
-        function fixA11y() {
-          document.querySelectorAll('.sidebar-menu a[aria-selected]').forEach(function(a) {
-            a.removeAttribute('aria-selected');
-          });
-
-          document.querySelectorAll('i[aria-label]').forEach(function(i) {
-            var label = i.getAttribute('aria-label');
-            var control = i.closest('button,a');
-            if (control && !control.getAttribute('aria-label') &&
-                !control.textContent.trim()) {
-              control.setAttribute('aria-label',
-                                   control.getAttribute('title') ||
-                                   label.replace(/ icon$/, ''));
-            }
-            i.removeAttribute('aria-label');
-            i.setAttribute('aria-hidden', 'true');
-          });
-
-          document.querySelectorAll('input[id^=\"clustercolor_\"]').forEach(function(input) {
-            if (input.getAttribute('aria-label')) return;
-            var row = input.closest('.row');
-            var label = row ? row.querySelector('.col-sm-5') : null;
-            var text = label ? label.textContent.trim() : '';
-            input.setAttribute('aria-label', text ? 'Color for ' + text : 'Cluster color');
-          });
-
-          document.querySelectorAll('.main-header .dropdown-toggle').forEach(function(a) {
-            if (!a.getAttribute('aria-label') && a.querySelector('.fa-github')) {
-              a.setAttribute('aria-label', 'GitHub repositories');
-            }
-          });
-
-          // Legacy shinyWidgets::downloadBttn wraps an empty Shiny download
-          // link in a button. Keep the link out of the tab order.
-          document.querySelectorAll('.bttn .shiny-download-link').forEach(function(a) {
-            a.style.display = 'none';
-            a.setAttribute('aria-hidden', 'true');
-            a.setAttribute('tabindex', '-1');
-            a.setAttribute('aria-live', 'off');
-          });
-        }
-
-        fixA11y();
-        new MutationObserver(fixA11y).observe(document.body, {
-          childList: true,
-          subtree: true,
-          attributes: true,
-          attributeFilter: ['aria-label', 'role']
-        });
-      })();
-    ")))
+    SeuratExplorer::explorer_global_scripts()
+  )
 
   # combine
   ui_out <- dashboardPage(header, sidebar, body, title = "SeuratExplorer Server")
