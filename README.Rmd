@@ -145,6 +145,8 @@ All interactive visualization features from SeuratExplorer are included:
 - Loaded-dataset status in the dashboard header (sample name, cells, features, assay, modification count)
 - The **Export Data** page is hidden by default on the server, because it allows downloading the full Seurat object; enable it per app with `EnableObjectExport = TRUE`
 
+All pages are documented in the SeuratExplorer README: <https://github.com/fentouxungui/SeuratExplorer#introduction>. That page is the single source of truth for the shared interface (plot pages, **DEGs** and the conserved-marker, two-group and sample-level (pseudobulk) tests, top expressed features, feature summary, correlation and the annotation tools), so this README only covers what the server adds on top of them.
+
 ## Live Demo
 
 Experience the full functionality of SeuratExplorerServer:

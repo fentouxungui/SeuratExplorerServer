@@ -1,988 +1,1410 @@
----
-output: github_document
----
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
-<!-- To generate README.md for GitHub homepage: copy this file to the package root directory, set for_github parameter to TRUE, then knit. Delete the README.Rmd file from the root directory after completion -->
 
+# SeuratExplorer Server
 
-
-
-
-
-# SeuratExplorer
-
-<img src="https://raw.githubusercontent.com/fentouxungui/SeuratExplorer/main/icons/svg/hex-sand.svg" height="140" align="right" alt="SeuratExplorer logo" />
+<img src="icons/svg/hex-sand-server.svg" height="140" align="right" alt="SeuratExplorerServer logo" />
 
 <!-- badges: start -->
-[![](https://www.r-pkg.org/badges/version/SeuratExplorer)](https://cran.r-project.org/package=SeuratExplorer)
-[![](https://img.shields.io/badge/devel%20version-0.1.11-rossellhayes.svg)](https://github.com/fentouxungui/SeuratExplorer)
-[![](http://cranlogs.r-pkg.org/badges/grand-total/SeuratExplorer)](https://cran.r-project.org/package=SeuratExplorer)
-![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2Ffentouxungui%2FSeuratExplorer&label=Visitor&icon=github&color=%23198754&message=&style=flat&tz=Asia%2FHong_Kong)
-[![](https://img.shields.io/github/languages/code-size/fentouxungui/SeuratExplorer.svg)](https://github.com/fentouxungui/SeuratExplorer)
-[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-6E56CF)](https://deepwiki.com/fentouxungui/SeuratExplorer)
-[![AskZreadAI](https://img.shields.io/badge/Ask_Zread-_.svg?style=flat&color=00b0aa&labelColor=000000&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQuOTYxNTYgMS42MDAxSDIuMjQxNTZDMS44ODgxIDEuNjAwMSAxLjYwMTU2IDEuODg2NjQgMS42MDE1NiAyLjI0MDFWNC45NjAxQzEuNjAxNTYgNS4zMTM1NiAxLjg4ODEgNS42MDAxIDIuMjQxNTYgNS42MDAxSDQuOTYxNTZDNS4zMTUwMiA1LjYwMDEgNS42MDE1NiA1LjMxMzU2IDUuNjAxNTYgNC45NjAxVjIuMjQwMUM1LjYwMTU2IDEuODg2NjQgNS4zMTUwMiAxLjYwMDEgNC45NjE1NiAxLjYwMDFaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00Ljk2MTU2IDEwLjM5OTlIMi4yNDE1NkMxLjg4ODEgMTAuMzk5OSAxLjYwMTU2IDEwLjY4NjQgMS42MDE1NiAxMS4wMzk5VjEzLjc1OTlDMS42MDE1NiAxNC4xMTM0IDEuODg4MSAxNC4zOTk5IDIuMjQxNTYgMTQuMzk5OUg0Ljk2MTU2QzUuMzE1MDIgMTQuMzk5OSA1LjYwMTU2IDE0LjExMzQgNS42MDE1NiAxMy43NTk5VjExLjAzOTlDNS42MDE1NiAxMC42ODY0IDUuMzE1MDIgMTAuMzk5OSA0Ljk2MTU2IDEwLjM5OTlaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik0xMy43NTg0IDEuNjAwMUgxMS4wMzg0QzEwLjY4NSAxLjYwMDEgMTAuMzk4NCAxLjg4NjY0IDEwLjM5ODQgMi4yNDAxVjQuOTYwMUMxMC4zOTg0IDUuMzEzNTYgMTAuNjg1IDUuNjAwMSAxMS4wMzg0IDUuNjAwMUgxMy43NTg0QzE0LjExMTkgNS42MDAxIDE0LjM5ODQgNS4zMTM1NiAxNC4zOTg0IDQuOTYwMVYyLjI0MDFDMTQuMzk4NCAxLjg4NjY0IDE0LjExMTkgMS42MDAxIDEzLjc1ODQgMS42MDAxWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNNCAxMkwxMiA0TDQgMTJaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00IDEyTDEyIDQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K&logoColor=ffffff)](https://zread.ai/fentouxungui/SeuratExplorer)
+
+[![](https://img.shields.io/badge/devel%20version-0.1.10-rossellhayes.svg)](https://github.com/fentouxungui/SeuratExplorerServer)
+[![](https://img.shields.io/github/languages/code-size/fentouxungui/SeuratExplorerServer.svg)](https://github.com/fentouxungui/SeuratExplorerServer)
+[![](https://img.shields.io/github/last-commit/fentouxungui/SeuratExplorerServer?label=last%20commit)](https://github.com/fentouxungui/SeuratExplorerServer/commits/main)
+[![](https://img.shields.io/github/stars/fentouxungui/SeuratExplorerServer?label=stars)](https://github.com/fentouxungui/SeuratExplorerServer/stargazers)
+[![License:GPL_3](https://img.shields.io/badge/license-GPL_3-blue.svg)](https://cran.r-project.org/web/licenses/GPL_3)
+[![Ask
+DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-6E56CF)](https://deepwiki.com/fentouxungui/SeuratExplorerServer)
+[![AskZreadAI](https://img.shields.io/badge/Ask_Zread-_.svg?style=flat&color=00b0aa&labelColor=000000&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQuOTYxNTYgMS42MDAxSDIuMjQxNTZDMS44ODgxIDEuNjAwMSAxLjYwMTU2IDEuODg2NjQgMS42MDE1NiAyLjI0MDFWNC45NjAxQzEuNjAxNTYgNS4zMTM1NiAxLjg4ODEgNS42MDAxIDIuMjQxNTYgNS42MDAxSDQuOTYxNTZDNS4zMTUwMiA1LjYwMDEgNS42MDE1NiA1LjMxMzU2IDUuNjAxNTYgNC45NjAxVjIuMjQwMUM1LjYwMTU2IDEuODg2NjQgNS4zMTUwMiAxLjYwMDEgNC45NjE1NiAxLjYwMDFaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00Ljk2MTU2IDEwLjM5OTlIMi4yNDE1NkMxLjg4ODEgMTAuMzk5OSAxLjYwMTU2IDEwLjY4NjQgMS42MDE1NiAxMS4wMzk5VjEzLjc1OTlDMS42MDE1NiAxNC4xMTM0IDEuODg4MSAxNC4zOTk5IDIuMjQxNTYgMTQuMzk5OUg0Ljk2MTU2QzUuMzE1MDIgMTQuMzk5OSA1LjYwMTU2IDE0LjExMzQgNS42MDE1NiAxMy43NTk5VjExLjAzOTlDNS42MDE1NiAxMC42ODY0IDUuMzE1MDIgMTAuMzk5OSA0Ljk2MTU2IDEwLjM5OTlaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik0xMy43NTg0IDEuNjAwMUgxMS4wMzg0QzEwLjY4NSAxLjYwMDEgMTAuMzk4NCAxLjg4NjY0IDEwLjM5ODQgMi4yNDAxVjQuOTYwMUMxMC4zOTg0IDUuMzEzNTYgMTAuNjg1IDUuNjAwMSAxMS4wMzg0IDUuNjAwMUgxMy43NTg0QzE0LjExMTkgNS42MDAxIDE0LjM5ODQgNS4zMTM1NiAxNC4zOTg0IDQuOTYwMVYyLjI0MDFDMTQuMzk4NCAxLjg4NjY0IDE0LjExMTkgMS42MDAxIDEzLjc1ODQgMS42MDAxWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNNCAxMkwxMiA0TDQgMTJaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00IDEyTDEyIDQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K&logoColor=ffffff)](https://zread.ai/fentouxungui/SeuratExplorerServer)
 <!-- badges: end -->
 
-> A ``Shiny`` App for Exploring scRNA-seq Data Processed in ``Seurat``
+> **Build your own scRNA-seq database with ease**
 
-A simple, one-command package which runs an interactive dashboard capable of common visualizations for single cell RNA-seq. ``SeuratExplorer`` requires a processed ``Seurat`` object, which is saved as ``rds`` or ``qs2`` file.
+SeuratExplorerServer enables bioinformatics engineers to deploy multiple
+interactive web applications for visualizing single-cell RNA-seq data.
+Each app supports encrypted access, multi-data switching, report
+browsing, and customized initialization - all powered by the
+comprehensive analysis capabilities of
+[SeuratExplorer](https://github.com/fentouxungui/SeuratExplorer).
 
-Essentially, ``SeuratExplorer`` provides graphical interfaces for command-line tools from ``Seurat`` and other related packages, making complex analyses accessible without programming.
+## Overview
 
-## Why build this R package
+SeuratExplorerServer is designed for bioinformatics core facilities and
+research groups who need to:
 
-> Currently, there are no comprehensive tools for visualizing Seurat analysis results that are accessible to users without programming expertise. When bioinformatics analysts hand over results to end users, those without R programming knowledge often struggle to retrieve and re-analyze the data independently. ``SeuratExplorer`` is designed to bridge this gap by enabling such users to visualize and explore analysis results through an intuitive graphical interface. The only requirement for users is to configure R and RStudio on their computers and install ``SeuratExplorer``. Alternatively, users can upload their ``Seurat object`` files to a server deployed with ``Shiny Server`` and ``SeuratExplorer`` for browser-based access.
+- **Share analysis results** with wet-lab researchers through an
+  intuitive web interface
+- **Manage multiple datasets** in a centralized database with unified
+  access
+- **Provide secure access** to unpublished data through
+  password-protected applications
+- **Maintain analysis reports** alongside interactive visualizations
+- **Scale deployment** across multiple projects with a single
+  infrastructure
 
-## Available on ShinyApps Store
+### SeuratExplorer vs SeuratExplorerServer
 
-This app is now available on [ShinyApps Store](https://github.com/fentouxungui/ShinyApps/releases), a desktop app store for users to install, run, update, and uninstall shiny apps.
+| Feature | SeuratExplorer | SeuratExplorerServer |
+|----|----|----|
+| **Use Case** | Local analysis on a single dataset | Server-side database for multiple datasets |
+| **Data Access** | Upload files to app | Pre-configured data on server |
+| **Multi-Data Support** | One dataset per session | Multiple datasets per app |
+| **Deployment** | Local machine or single Shiny Server | Multiple apps managed by index page |
+| **Authentication** | Not included | Optional password protection |
+| **Report Management** | Not included | Built-in report browsing system |
+| **Target Users** | Individual researchers | Bioinformatics core facilities |
 
-## Run app on a demo Shiny server
+### What You Get
 
-You can deploy this app on a Shiny Server, which allows users to visualize their data through a web interface by uploading the data to the server.
+A SeuratExplorerServer deployment usually consists of one **index app**
+and one or more **data apps**:
 
-**Live Demo**: Upload an `.rds` or `.qs2` file (up to 20GB) to the [Demo Site](http://netinfo.nibs.ac.cn:666/SeuratExplorer/).
+| Component | What it provides |
+|----|----|
+| **Index app** | A searchable table of datasets, with links to each data app, associated publications, and external resources |
+| **Data app** | A Shiny application that serves one or more Seurat objects, optionally protected by a login |
+| **Dataset page** | Dataset metadata, the current data overview, a data selector, and session information |
+| **Reports page** | A browsable file tree of analysis reports (PDF, HTML, images, tables, scripts, and more) |
+| **Explorer pages** | The interactive SeuratExplorer analysis modules: dimension reduction, feature/violin/dot/heatmap plots, DEG analysis, correlation, and summaries |
+| **Comments page** | A per-app message board for dataset-specific questions, replies, and technician follow-up |
+| **Settings page** | Per-dataset defaults for species, reduction, cluster resolution, assay, split levels, and description |
 
-### Key Features
+## Key Features
 
-- **No Coding Required**: Interactive point-and-click interface for all analyses
-- **Comprehensive Visualizations**: 8 plot types for exploring single-cell data
-- **Multi-Assay Support**: Works with scRNA-seq, scATAC-seq, spatial, and multi-omics data
-- **Flexible Analysis**: Find markers, explore correlations, and summarize features interactively
-- **Interactive Annotation**: Rename clusters, define gene-expression-based clusters, combine cluster annotations, and compute module scores (``AddModuleScore`` or ``AUCell``) — all from the browser
-- **Dataset Status in the Header**: Project name, cell and feature counts, default assay, and how many times the object has been modified in the current session
-- **Publication-Ready Plots**: Download vector PDF figures sized to match the plot on screen
-- **Progress and Cancel**: Long-running analyses such as cluster markers, top genes and top correlations show a progress bar and can be cancelled at a safe point
-- **Batch Processing**: Analyze multiple genes/clusters simultaneously
-- **Real-time Results**: See changes immediately as you adjust parameters
-- **Data Export**: Download analysis results in CSV/Excel format, with a one-line provenance record (analysis, main parameters, timestamp) above each result table
+### 🔐 Encrypted Access (Optional)
 
-## Installation
-
-Install the latest version from github - ***Recommended***:
-
-
-``` r
-if(!require(devtools)){install.packages("devtools")}
-devtools::install_github("fentouxungui/SeuratExplorer", dependencies = TRUE)
-```
-
-Or install from CRAN:
-
-
-``` r
-# Install Bioconductor dependencies first
-if (!require("BiocManager", quietly = TRUE)){
-  install.packages("BiocManager")
-}
-BiocManager::install(c("ComplexHeatmap", "MAST", "limma", "DESeq2", "AUCell"))
-
-# Install SeuratExplorer and presto from CRAN
-install.packages(c("SeuratExplorer", "presto"))
-```
-
-**System Requirements:**
-
-- R (>= 4.1.0)
-- Seurat (>= 5.4.0)
-- SeuratObject (>= 5.3.0)
-- ggplot2 (>= 4.0.1)
-
-## Run app on local
-
+Protect unpublished data with password-protected authentication using
+[shinymanager](https://github.com/datastorm-open/shinymanager).
 
 ``` r
-library(SeuratExplorer)
-launchSeuratExplorer()
-```
-
-You can customize the launch behavior with additional parameters:
-
-- `verbose`: Set to `TRUE` for debug messages (default: `FALSE`)
-- `ReductionKeyWords`: Keywords for dimension reduction options (default: `c("umap","tsne","pca")`)
-- `SplitOptionMaxLevel`: Maximum levels for split options (default: `12`)
-- `MaxInputFileSize`: Maximum upload file size in bytes (default: `20*1024^3`, i.e., 20GB)
-- `EnableObjectExport`: Whether to show the **Export Data** page (default: `TRUE`); set to `FALSE` to hide it, e.g. on a shared machine
-- `DemoDataURL`: One or more URLs of the demo dataset used by the **Download and Run a demo data** button; they are tried in order until one succeeds
-- `DemoDataCacheDir`: Directory used to cache the downloaded demo data (default: a per-user cache directory)
-- `DemoDataMD5`: Expected MD5 checksum of the demo data; set to `NULL` to skip the integrity check
-
-
-``` r
-# Example with custom parameters
-launchSeuratExplorer(
-  verbose = TRUE,
-  ReductionKeyWords = c("umap", "tsne", "pca"),
-  MaxInputFileSize = 10*1024^3  # 10GB
+# Simple credential setup
+credentials <- data.frame(
+  user = "shiny",
+  password = "12345",
+  stringsAsFactors = FALSE
 )
 ```
 
-## Plot export size
+### 🔄 Multi-Data Switching
 
-Downloaded figures are vector PDFs, so they stay sharp at any zoom. The app renders plots for a 72 dpi device while screens display at 96 dpi, so a single value cannot match both the page size and the size of the text/points inside the figure. The trade-off is controlled by the `SeuratExplorerPdfDpi` option, set before launching:
+Incorporate multiple Seurat objects from the same analysis pipeline into
+a single app. For example, after extracting specific cell types for
+further analysis, both the main dataset and subsets can be accessed
+through one interface.
 
-- `options(SeuratExplorerPdfDpi = 72)` (default): text and points keep the proportions seen in the browser; the PDF page is about 1.33× the on-screen size.
-- `options(SeuratExplorerPdfDpi = 96)`: the PDF page matches the on-screen size; text and points appear about 1.33× larger relative to the figure.
+### 📊 Browsing Analysis Reports
 
+Automatically organize and display analysis reports generated during the
+pipeline. Supported formats include:
+
+**Documents**: `pdf`, `html`, `md`, `Rmd`, `txt`, `csv`, `xlsx`, `xls`,
+`xml`
+
+**Images**: `tiff`, `tif`, `jpeg`, `jpg`, `png`, `bmp`, `svg`, `gif`
+
+**Scripts**: `R`, `py`, `sh`, `ipynb`
+
+**Videos**: `mp4`, `avi`
+
+Report files are published into the app’s `www/reports/` directory.
+Files on the same filesystem are linked with hard links (no extra disk
+usage), while files on a different filesystem are copied; copies larger
+than `MaxReportFileSize` (default 100 MB) are skipped to avoid filling
+up disk. The links are served both by Shiny Server’s static `www`
+handling and via `shiny::addResourcePath()`, so report downloads work
+under local `runApp()` and Shiny Server (including versions ≥ 1.5.7 that
+reject symlinks pointing outside `site_dir`).
+
+### 💬 Comments / 留言与反馈
+
+Each data app has a built-in message board for dataset-specific
+discussion, so users do not have to leave the application to ask a
+question or report a data issue:
+
+- Commenter identity is taken from the Shiny login name (read-only),
+  with an optional free-text real name.
+- Comments can target a specific dataset and reply to a previous
+  comment; the reply thread is shown as an indented tree.
+- Users can post and reply; the technician (login name in
+  `TechnicianUser`) can additionally mark comments as resolved or delete
+  them.
+- Comments are stored in a CSV file (see `CommentsFile`), with
+  file-locked, atomic writes so concurrent users are safe.
+- The board refreshes every 30 seconds, so comments from other users
+  appear without reloading the whole app.
+- A configurable size limit (`MaxCommentsFileSize`) disables new posts
+  before the CSV can grow without bound, while existing comments remain
+  readable.
+
+See the **Comments / 留言与反馈** section below for the access path,
+step-by-step usage, and operational notes.
+
+### ⚙️ Customize Initialization Parameters
+
+Set default parameters for each dataset:
+
+- **Cluster Resolution**: Default clustering resolution
+- **Species**: Human, Mouse, Fly, or custom
+- **Dimension Reduction**: Default visualization method (UMAP, t-SNE,
+  PCA, etc.)
+- **Split Options**: Maximum levels for metadata splitting
+- **Assay Selection**: Default assay to display
+
+### 🚀 Powered by SeuratExplorer
+
+All interactive visualization features from SeuratExplorer are included:
+
+- 8 plot types (Dimensional reduction, Feature plot, Violin, Dot plot,
+  Heatmap, etc.)
+- DEGs analysis and marker discovery
+- Feature correlation and summary statistics
+- Multi-assay support (scRNA-seq, scATAC-seq, spatial, CITE-seq)
+- Publication-ready vector PDF downloads, sized to match the on-screen
+  figure
+- Loaded-dataset status in the dashboard header (sample name, cells,
+  features, assay, modification count)
+- The **Export Data** page is hidden by default on the server, because
+  it allows downloading the full Seurat object; enable it per app with
+  `EnableObjectExport = TRUE`
+
+All pages are documented in the SeuratExplorer README:
+<https://github.com/fentouxungui/SeuratExplorer#introduction>. That page
+is the single source of truth for the shared interface (plot pages,
+**DEGs** and the conserved-marker, two-group and sample-level
+(pseudobulk) tests, top expressed features, feature summary, correlation
+and the annotation tools), so this README only covers what the server
+adds on top of them.
+
+## Live Demo
+
+Experience the full functionality of SeuratExplorerServer:
+
+**[Demo
+Database](http://netinfo.nibs.ac.cn:666/SeuratExplorerServer-Index/)**
+
+- **Demo 1**: Fly Gut EEs scRNA-seq (Guo, 2019, Cell Reports)
+- **Demo 2**: Mouse Intestine scRNA-seq (Hung, 2020, PNAS)
+
+## Installation
+
+### Prerequisites
+
+| Requirement | Notes |
+|----|----|
+| **R** | R (\>= 3.5.0) |
+| **Shiny Server** | Required for a production deployment; optional for local testing. Install from [posit.co/download/shiny-server](https://posit.co/download/shiny-server/) |
+| **Seurat** | Used to read and process the Seurat objects |
+| **SeuratExplorer** | Provides the interactive analysis modules; install it from GitHub before installing this package |
+| **Write access** | The Shiny process must be able to write the comment CSV, the `www/reports/` directory, and the metadata file when Settings are saved |
+
+### R Package Dependencies
+
+`SeuratExplorerServer` imports the following packages. Install any
+missing CRAN dependencies first; `SeuratExplorer` itself must be
+installed from GitHub before this package:
+
+| Package | Role |
+|----|----|
+| `shiny`, `shinydashboard`, `shinyjs` | Web application framework and UI behavior |
+| `DT` | Interactive metadata tables |
+| `shinycssloaders` | Loading indicators for long-running outputs |
+| `shinymanager` | Optional password protection |
+| `Seurat`, `SeuratObject` | Single-cell object handling |
+| `SeuratExplorer` | Plotting and analysis modules |
+| `htmltools` | HTML UI components |
+| `filelock` | Safe concurrent writes to the comment CSV |
+| `plyr`, `stats`, `utils` | Data manipulation and helper utilities |
+
+For `.qs2` support, install the `qs2` package in the R library used by
+the app. If a format cannot be read, convert the object to `.rds` or
+install `qs2` before deployment.
+
+### Install SeuratExplorerServer
 
 ``` r
-options(SeuratExplorerPdfDpi = 96)
-launchSeuratExplorer()
+# Install devtools if not already installed
+if (!require("devtools")) {
+  install.packages("devtools")
+}
+
+# Install SeuratExplorer (dependency)
+devtools::install_github("fentouxungui/SeuratExplorer")
+
+# Install SeuratExplorerServer
+options(timeout = max(300, getOption("timeout")))
+devtools::install_github("fentouxungui/SeuratExplorerServer")
 ```
 
-## Assay option
-
-> [Seurat Assay](https://github.com/satijalab/seurat/wiki/Assay)
->
-> The Assay class stores single cell data. For typical scRNA-seq experiments, a Seurat object will have a single Assay ("RNA"). This assay will also store multiple 'transformations' of the data, including raw counts (@counts slot), normalized data (@data slot), and scaled data for dimensional reduction (@scale.data slot).
-
-SeuratExplorer supports assay switching, enabling compatibility with multiple data types, including:
-
-**Single-cell Modalities:**
-
-- **scRNA-seq**: Usually the default 'RNA' assay containing gene expression data
-- **scATAC-seq**: Usually named with "ATAC" (chromatin accessibility) and "ACTIVITY" (derived gene activity scores)
-- **Spatial Transcriptomics**:
-  - Xenium data, usually named with 'Xenium'
-  - Visium HD data, usually named with 'Visium'
-  - Other spatial platforms (MERFISH, seqFISH, etc.)
-- **CITE-seq**: For antibody-derived tags (ADT) data, usually named with 'ADT' or 'HTO'
-- **Multi-omics**: Any custom assay types following Seurat's assay structure
-
-**Normalization Methods:**
-
-- **SCT assay**: Using SCTransform normalization method
-- **cellbender assay**: Using cellbender background correction output
-- **lsi assay**: From Latent Semantic Indexing dimensionality reduction
-- Other custom normalization approaches
-
-**Assay Slots:**
-
-- **counts**: Stores unnormalized data such as raw counts or TPMs
-- **data**: Normalized data matrix (log-normalized or other transformations)
-- **scale.data**: Scaled data matrix (used for dimensional reduction and visualization)
-
-### Assay Slot Support by Feature
-
-Different visualization features support different assay slots:
-
-- **Feature Plot**: Supports `counts`, `data`, `scale.data`
-- **Violin Plot**: Supports `counts`, `data`, `scale.data`
-- **Dot Plot**: Supports `data` slot
-- **Heatmap (Cell Level)**: Supports `data`, `scale.data`
-- **Heatmap (Group Level)**: Supports `data`
-- **Ridge Plot**: Supports `counts`, `data`, `scale.data`
-- **DEGs Analysis**: Supports `counts`, `data`
-- **Top Expressed Features**: Supports `counts`
-- **Feature Summary**: Supports `data`
-- **Feature Correlation**: Supports `data`
-- **Gene Based Cluster**: Supports `counts`, `data`
-- **Module Score**: Supports `counts`, `data`
-
-## Introduction
-
-### Load data
-
-- Supports ``Seurat`` objects saved as ``.rds`` or ``.qs2`` files
-
-- Supports data processed by ``Seurat`` V5 and older versions. Note: It may take some time to update older ``Seurat`` objects when loading data
-
-- Includes a **Download and Run a demo data** button: the demo dataset (~74 MB) is downloaded once, cached locally, and then loaded automatically on later runs
-
-- Once a dataset is loaded, the dashboard header shows its project name, cell and feature counts, default assay, and how many times the object has been modified in the current session
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/upload-data.png" alt="plot of chunk unnamed-chunk-8" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-8</p>
-</div>
-
-### Dimensional Reduction Plot
-
-- Supports selection of **dimensionality reduction methods** (UMAP, t-SNE, PCA, etc.)
-
-- Supports selection of **cluster resolutions**
-
-- Supports **split** plots
-
-- Supports highlighting selected clusters
-
-- Supports adjusting the height/width ratio of the plot
-
-- Supports displaying **cluster labels**
-
-- Supports adjusting label size
-
-- Supports adjusting point size
-
-- Supports downloading plots in PDF format (WYSIWYG)
-
-**Example plots:**
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/Dimplot-1.png" alt="plot of chunk unnamed-chunk-9" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-9</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/Dimplot-2.png" alt="plot of chunk unnamed-chunk-9" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-9</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/Dimplot-1-highlight.png" alt="plot of chunk unnamed-chunk-9" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-9</p>
-</div>
-
-### Feature Plot
-
-- Supports simultaneous display of multiple genes (gene names are case-insensitive). Tip: Paste multiple gene names directly from Excel
-
-- Supports selection of **dimensionality reduction methods**
-
-- Supports **split** plots
-
-- Supports customizing colors for lowest and highest expression levels
-
-- Supports setting minimum/maximum expression cutoff (percentile) to trim outliers
-
-- Supports showing cluster labels and adjusting label size
-
-- Supports adjusting point transparency (alpha)
-
-- Supports adjusting the height/width ratio of the plot
-
-- Supports adjusting point size
-
-- Supports downloading plots in PDF format (WYSIWYG)
-
-- Supports switching between assays containing any of the following slots: `counts`, `data`, `scale.data`
-
-**Example plots:**
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/featureplot-1.png" alt="plot of chunk unnamed-chunk-10" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-10</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/featureplot-2.png" alt="plot of chunk unnamed-chunk-10" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-10</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/featureplot-3.png" alt="plot of chunk unnamed-chunk-10" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-10</p>
-</div>
-
-### Violin Plot
-
-- Supports simultaneous display of multiple genes (gene names are case-insensitive). Tip: Paste multiple gene names directly from Excel
-
-- Supports selection of **cluster resolutions**
-
-- Supports **split** plots
-
-- Supports **stacking** and **flipping** plots, with color mapping selection
-
-- Supports adjusting point size and transparency
-
-- Supports adjusting font sizes on x and y axes
-
-- Supports adjusting the height/width ratio of the plot
-
-- Supports downloading plots in PDF format (WYSIWYG)
-
-- Supports switching between assays containing any of the following slots: `counts`, `data`, `scale.data`
-
-**Example plots:**
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/violin-1.png" alt="plot of chunk unnamed-chunk-11" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-11</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/violin-2.png" alt="plot of chunk unnamed-chunk-11" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-11</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/violin-3.png" alt="plot of chunk unnamed-chunk-11" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-11</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/violin-4.png" alt="plot of chunk unnamed-chunk-11" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-11</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/violin-5.png" alt="plot of chunk unnamed-chunk-11" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-11</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/violin-6.png" alt="plot of chunk unnamed-chunk-11" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-11</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/violin-7.png" alt="plot of chunk unnamed-chunk-11" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-11</p>
-</div>
-
-### Dot Plot
-
-- Supports simultaneous display of multiple genes (gene names are case-insensitive). Tip: Paste multiple gene names directly from Excel
-
-- Supports selection of **cluster resolutions** and subsetting clusters
-
-- Supports **split** plots
-
-- Supports clustering clusters
-
-- Supports rotating axes and flipping coordinates
-
-- Supports adjusting point size and transparency
-
-- Supports adjusting font sizes on x and y axes
-
-- Supports adjusting the height/width ratio of the plot
-
-- Supports downloading plots in PDF format (WYSIWYG)
-
-- Supports switching between assays containing the `data` slot
-
-**Example plots:**
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/dotplot.png" alt="plot of chunk unnamed-chunk-12" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-12</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/dotplot-1.png" alt="plot of chunk unnamed-chunk-12" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-12</p>
-</div>
-
-### Heatmap for cell level expression
-
-- Supports simultaneous display of multiple genes (gene names are case-insensitive). Tip: Paste multiple gene names directly from Excel
-
-- Supports selection of **cluster resolutions** and reordering clusters
-
-- Supports adjusting font size, horizontal/vertical justification and rotation angle of cluster labels
-
-- Supports adjusting the height of group bars
-
-- Supports adjusting the line width of group bars
-
-- Supports adjusting the font size of gene names
-
-- Group bar colours follow the palette defined in **Cluster Colors** (the expression gradient is unchanged)
-
-- Supports adjusting the height/width ratio of the plot
-
-- Supports downloading plots in PDF format (WYSIWYG)
-
-- Supports switching between assays containing the `data` or `scale.data` slots
-
-**Example plots:**
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/heatmap-cell-level.png" alt="plot of chunk unnamed-chunk-13" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-13</p>
-</div>
-
-### Heatmap for group averaged expression
-
-- Supports simultaneous display of multiple genes (gene names are case-insensitive). Tip: Paste multiple gene names directly from Excel
-
-- Supports selection of **cluster resolutions** and reordering clusters
-
-- Supports adjusting font size and rotation angle of cluster labels
-
-- Supports clustering clusters (columns) and clustering features (rows)
-
-- Supports adjusting the font size of gene names
-
-- Supports adjusting the height/width ratio of the plot
-
-- Supports downloading plots in PDF format (WYSIWYG)
-
-- Supports switching between assays containing the `data` slot
-
-**Example plots:**
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/heatmap-group-level.png" alt="plot of chunk unnamed-chunk-14" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-14</p>
-</div>
-
-### Ridge Plot
-
-- Supports simultaneous display of multiple genes (gene names are case-insensitive). Tip: Paste multiple gene names directly from Excel
-
-- Supports selection of **cluster resolutions** and reordering clusters
-
-- Supports adjusting the number of columns
-
-- Supports stacking plots and color mapping
-
-- Supports adjusting font sizes on x and y axes
-
-- Supports adjusting the height/width ratio of the plot
-
-- Supports downloading plots in PDF format (WYSIWYG)
-
-- Supports switching between assays containing any of the following slots: `counts`, `data`, `scale.data`
-
-**Example plots:**
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/ridge-plot.png" alt="plot of chunk unnamed-chunk-15" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-15</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/ridge-plot-2.png" alt="plot of chunk unnamed-chunk-15" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-15</p>
-</div>
-
-### Plot Cell Percentage
-
-- Supports faceting
-
-- Optionally shows the percentage of each segment inside the bars (**Show percentages**), with:
-  - a cutoff to hide labels for very small segments (**Hide labels below (%)**)
-  - adjustable label size and decimal places (0/1/2)
-  - label color: **Automatic** (black or white chosen from the segment fill color, so custom cluster colors keep the labels readable), or forced black/white
-  - an option to list the hidden small segments in the plot caption (**List small segments below plot**)
-
-- Optionally appends the number of cells to the x-axis labels, e.g. `WT (n = 1,234)` (**Show sample sizes on x-axis**); this option is hidden when faceting, because the x-axis labels are shared by panels with different cell counts
-
-- Cells can be filtered before the percentages are calculated (**Subset Cells**): each condition picks a cluster/metadata column (e.g. `Celltype`) and one or more levels to keep, and further conditions can be added with **Add filter condition** (removed with the red minus button). Conditions are combined as an intersection (a cell must pass all of them) while the levels inside one condition are combined with `%in%`. Every level is kept by default, so the plot and the table are unchanged until a subset is applied, and the table below the plot always follows the same subset
-
-- The table below the plot reports cell counts together with the percentage of each segment, calculated within the same groups as the plot (per sample, or per sample × facet) and with the same number of decimals, so it always matches the labels drawn in the bars
-
-- Segment colors follow the palette selected here, or the custom cluster colors when a palette has been set in **Cluster Colors**
-
-- Supports adjusting the height/width ratio of the plot
-
-- Supports downloading plots in PDF format (WYSIWYG)
-
-**Example plots:**
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/cell-ratio.png" alt="plot of chunk unnamed-chunk-16" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-16</p>
-</div><div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/cell-ratio-2.png" alt="plot of chunk unnamed-chunk-16" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-16</p>
-</div>
-
-### Find Cluster Markers and DEGs Analysis
-
-This analysis typically requires more computation time. Please wait patiently for results to complete. **Important**: Save your results before starting a new analysis, as previous results will be overwritten. Results can be downloaded in ``csv`` or ``xlsx`` format.
-
-#### Two analysis modes supported
-
-- **Find markers for all clusters**: Identifies marker genes for each cluster
-
-- **Calculate DEGs for custom groups**: Compare differential expression between two user-defined groups. You can subset cells (with one or more filter conditions, combined as an intersection) before calculating DEGs between groups, then choose the group column and the case/control levels. By default, all cells from both groups are used
-
-Cluster-marker analysis processes one cluster at a time, shows a progress bar and can be cancelled between clusters. The two-group comparison runs as a single blocking step and cannot be interrupted once started.
-
-#### Custom parameters
-
-Before running the analysis you can adjust the following parameters (in the **Custom Parameters** tab):
-
-- **logFC threshold**: minimum log fold-change (default `0.1`)
-- **Test Use**: `wilcox`, `wilcox_limma`, `t`, `negbinom`, `poisson`, `LR`, `MAST` (requires `MAST`), or `DESeq2` (requires `DESeq2`)
-- **Min Pct**: minimum expression percentage for a gene to be tested (default `0.01`)
-- **Min Diff Pct**: minimum expression-percentage difference between groups (default `0`)
-
-Above the result table, a one-line provenance record (timestamp, analysis name and the main parameters) shows which settings produced the table currently on screen.
-
-#### External gene annotation links (Only available for github version)
-
-After results are shown, selecting a row in the results table reveals links to external gene databases. For **Human**, **Mouse** and **Fly**, links to GeneCards, Ensembl, HGNC, MGI, FlyBase, NCBI and UniProt are provided based on the selected feature type (Symbol, Ensembl ID, or Entrez ID).
-
-- Supports switching between assays containing any of the following slots: `counts`, `data`
-
-**Screen shots:**
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/DEGs-2.png" alt="plot of chunk unnamed-chunk-17" width="50%" />
-<p class="caption">plot of chunk unnamed-chunk-17</p>
-</div>
-
-#### Output description
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/DEGs-4.jpg" alt="plot of chunk unnamed-chunk-18" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-18</p>
-</div>
-
-> [FindMarkers(object, ...)](https://satijalab.org/seurat/reference/findmarkers)
->
-> A data.frame with a ranked list of putative markers as rows, and associated statistics as columns (p-values, ROC score, etc., depending on the test used (test.use)). The following columns are always present:
-> 
-> avg_logFC: log fold-change of the average expression between the two groups. Positive values indicate that the gene is more highly expressed in the first group
-> 
-> pct.1: The percentage of cells where the gene is detected in the first group
-> 
-> pct.2: The percentage of cells where the gene is detected in the second group
-> 
-> p_val_adj: Adjusted p-value, based on bonferroni correction using all genes in the dataset
-
-### Top Expressed Features
-
-Highly expressed genes can reflect the main functions of cells. There are two approaches to identifying these genes: ``Find Top Genes by Cell`` identifies genes that are highly expressed in individual cells (even if only in a few cells), while ``Find Top Genes by Accumulated UMI counts`` tends to find genes with high accumulated expression across most cells in a cluster.
-
-- Supports assay switching
-
-#### 1. Find Top Genes by Cell
-
-#### How it works
-
-**Step 1**: For each cell, identify genes with high UMI percentage. For example, if a cell has 10,000 UMIs and the ``UMI percentage cutoff`` is set to 0.01, all genes with more than 10,000 × 0.01 = 100 UMIs are considered highly expressed in that cell.
-
-**Step 2**: Summarize these genes for each cluster. First, collect all highly expressed genes in a cluster. For each gene, count the number of cells where it is highly expressed, and calculate the mean and median UMI percentage in those highly expressed cells.
-
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/Find-Top-Genes-by-Cell.jpg" alt="plot of chunk unnamed-chunk-19" width="80%" />
-<p class="caption">plot of chunk unnamed-chunk-19</p>
-</div>
-
-#### Output description
-
-- ``celltype``: The cluster name as defined by ``Choose A Cluster Resolution``
-
-- ``total.cells``: Total number of cells in this cluster
-
-- ``Gene``: Gene that is highly expressed in at least 1 cell in this cluster
-
-- ``total.pos.cells``: Number of cells that express this gene
-
-- ``total.UMI.pct``: (All UMIs of this gene) / (Total UMIs of this cluster)
-
-- ``cut.Cells``: Number of cells that highly express this gene
-
-- ``cut.pct.mean``: Mean expression percentage in highly expressed cells
-
-- ``cut.pct.median``: Median expression percentage in highly expressed cells
-
-
-#### 2. Find Top Genes by Accumulated UMI Counts
-
-For each cluster, calculate the ``top n`` highly expressed genes by accumulated UMI counts. Clusters with fewer than 3 cells will be skipped.
-
-- Supports switching between assays containing the `counts` slot
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/Find-Top-Genes-by-Mean-UMI-counts.jpg" alt="plot of chunk unnamed-chunk-20" width="80%" />
-<p class="caption">plot of chunk unnamed-chunk-20</p>
-</div>
-
-#### Output description
-
-- ``celltype``: The cluster name as defined by ``Choose A Cluster Resolution``
-
-- ``total.cells``: Total number of cells in this cluster
-
-- ``Gene``: The ``top n`` highly expressed genes
-
-- ``total.pos.cells``: Number of cells that express this gene
-
-- ``MeanUMICounts``: (Total accumulated UMI counts) / (Total cells of this cluster)
-
-- ``PCT``: (Total accumulated UMI counts of the gene) / (Total UMIs of cluster cells)
-
-### Feature Summary
-
-Summarize features of interest by cluster, including positive cell percentage and mean/median expression levels.
-
-- Supports switching between assays containing the `data` slot
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/gene-short-summary.jpg" alt="plot of chunk unnamed-chunk-21" width="80%" />
-<p class="caption">plot of chunk unnamed-chunk-21</p>
-</div>
-
-#### Output description
-
-- ``CellType``: The cluster name as defined by ``Choose A Cluster Resolution``
-
-- ``TotalCells``: Total number of cells in this cluster
-
-- ``Gene``: The input genes
-
-- ``PCT``: The percentage of cells expressing this gene in this cluster
-
-- ``Expr.mean``: The mean normalized expression in this cluster
-
-- ``Expr.median``: The median normalized expression in this cluster
-
-### Feature Correlation Analysis
-
-Calculates correlation values for gene pairs within cells from a cluster. Supports both Pearson and Spearman correlation methods.
-
-- Supports switching between assays containing the `data` slot
-
-#### Three analysis modes
-
-- ``Top correlated pairs``: Identifies the top **N** correlated gene pairs; set **N** in Step 2 (default `1000`, range `10`–`100000`). The search is computed in blocks of genes and can be cancelled between blocks
-
-- ``Correlated with one gene``: Finds the most correlated genes for a user-specified gene
-
-- ``All pairs in a gene list``: Calculates correlation values for all pairs in a user-provided gene list
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/featurecorrelation.jpg" alt="plot of chunk unnamed-chunk-22" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-22</p>
-</div>
-
-#### Output description
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/feature-correlation-output.jpg" alt="plot of chunk unnamed-chunk-23" width="40%" />
-<p class="caption">plot of chunk unnamed-chunk-23</p>
-</div>
-
-- ``GeneA``: The first gene in a gene pair
-
-- ``GeneB``: The second gene in a gene pair
-
-- ``correlation``: The correlation value
-
-**Note**: If no results are returned, this is typically because the input genes have very low expression levels. Very lowly expressed genes are removed before analysis.
-
-### Module Score (BETA)
-
-Score each cell with a gene set, using either Seurat's ``AddModuleScore`` or ``AUCell`` (``AUCell`` must be installed).
-
-1. Paste gene symbols and click **Check Genes** to validate them (matched genes are kept, missing genes are reported).
-2. Choose the scoring method. For ``AUCell``, set the share of top-ranked genes used to compute the AUC (default `5%`); the rankings are cached and reused for later gene sets on the same assay.
-3. Enter a score name (letters, numbers and underscore only) and click **Compute Module Score**.
-4. The resulting numeric score is added to the cell metadata and can be explored in Feature Plot, Violin Plot, or Ridge Plot by entering the score name as a feature.
-
-- Supports switching between assays containing the `counts` or `data` slots
-
-### Rename cluster names
-
-You can rename cluster names, and changes will take effect immediately. However, the original Seurat object file is never modified. Once you close the session, the new annotations will be lost. You can download a mapping file of old names to new names and send it to a bioinformatician to request permanent changes to the Seurat object.
-
-To rename clusters: select a cluster resolution, edit the ``New_Name`` column in the table, then click **Check** to preview the re-colored dimension-reduction plot, and finally **Update** to add the new annotation. You can download the old-to-new name mapping.
-
-### Cluster Colors
-
-Assign custom colors to the groups of one cluster resolution and use the same palette across plots.
-
-1. Choose a cluster resolution.
-2. Edit colors group by group, or apply one of the built-in palettes first and adjust a few. Each picker accepts any color: type a hex value (e.g. `#E41A1C`) or choose from the full color square. Groups you leave untouched keep their default colors.
-3. Click **Submit** to save the palette for the session and store it in `obj@misc$SeuratExplorer$cluster_colors`, so an object exported from the app keeps its colors.
-
-The preview shows a DimPlot drawn with the draft colors; cluster labels can be switched off. Duplicate colors are allowed but flagged with a warning. **Export colors (CSV)** writes two columns (`cluster`, `color`); **Import colors (CSV)** reads the same format, ignores groups that do not exist in the current resolution and reports them. **Remove saved colors for this resolution** clears the palette for the selected resolution.
-
-Colors are applied to:
-
-- **Dim Reduction Plot** (including split panels)
-- **Violin Plot** (unsplit, and side-by-side split violins; split violins keep the split colors)
-- **Cell Percentage Plot**
-- **Ridge Plot** when ridges are colored by cluster
-- **Heatmap (cell level)** group bar (the expression gradient is unchanged)
-- **Average Heatmap** column annotation bar
-
-Dot Plot and Feature Plot use continuous expression colors, so they are not affected.
-
-**Example plots:**
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/UnitedColors.png" alt="plot of chunk unnamed-chunk-24" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-24</p>
-</div>
-
-### Gene Based Cluster (BETA)
-
-Group cells into new clusters based on a single gene's expression level, or on a numeric metadata column such as a module score, using user-defined cutoffs.
-
-1. Enter a gene symbol (or a numeric metadata column), select the assay/slot, and click **Generate Histogram** to plot the value distribution.
-2. Enter comma-separated cutoff values and click **Apply Cutoffs** to define expression intervals.
-3. Edit the group names in the classification table, then click **Check** to validate names.
-4. Click **Submit** to add a new factor column (named ``<gene>_cluster``) to the cell metadata.
-
-- Supports switching between assays containing the `counts` or `data` slots
-
-### Combination Based Cluster (BETA)
-
-Combine two existing cluster annotations into a single new grouping.
-
-1. Select a first and second cluster resolution and a connector (`-`, `+`, or `_`), then click **Generate**.
-2. Review the combination table (with cell counts), optionally edit the ``NewName`` column.
-3. Click **Submit** to add the combined annotation as a new factor column in the cell metadata.
-
-A mapping file can be downloaded for permanent changes to the Seurat object.
-
-### Search Features
-
-All features (genes) extracted from the row names of the assay can be searched.
-
-- Supports switching between assays containing any of the following slots: `counts`, `data`, `scale.data`
-- Case-insensitive search for gene/feature names
-- View feature annotations for ATAC assays (requires Signac package)
-- Copy multiple feature names for use in other analysis modules
-
-### Cell Metadata
-
-The metadata of all cells extracted from the meta.data slot of the Seurat object contains descriptive information for each cell, such as quality control metrics, cell type classifications, batch information, and experimental conditions. This metadata is crucial for organizing, filtering, integrating, and visualizing single-cell RNA-seq data.
-
-- Supports downloading cell metadata in ``csv`` format for further analysis
-
-<div class="figure">
-<img src="C:/Users/Xi_Lab/AppData/Local/R/win-library/4.6/SeuratExplorer/extdata/www/cell-metadata.jpg" alt="plot of chunk unnamed-chunk-25" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-25</p>
-</div>
-
-### Structure of Seurat Object
-
-> The Seurat object is an S4 class in R designed to store and manage single-cell expression data and associated analyses. It is a highly structured and self-contained object, allowing for the integration of various data modalities and analytical results.
-
-> Key Slots and their Contents:
-
-> assays: This is a list containing one or more Assay objects. Each Assay object represents a specific type of expression data.
-> Each Assay object itself contains slots like counts (raw data), data (normalized data), scale.data (scaled data), and meta.features (feature-level metadata).
-
-> meta.data:
-> A data frame storing cell-level metadata. This includes information such as the number of features detected per cell (nFeature_RNA), original identity classes (orig.ident), and can be extended with additional information (e.g., cell type annotations, sample information).
-
-> active.assay:
-> A character string indicating the name of the currently active or default assay for analysis.
-
-> active.ident:
-> Stores the active cluster identity for each cell, typically resulting from clustering analyses.
-
-> reductions:
-> A list of DimReduc objects, each representing a dimensionality reduction technique applied to the data (e.g., PCA, UMAP, tSNE). These objects store the lower-dimensional embeddings of the cells.
-
-> graphs:
-> A list of Graph objects, typically storing nearest-neighbor graphs used in clustering and other analyses.
-images:
-> For spatial transcriptomics data, this slot stores Image objects containing spatial image data and information linking spots to their physical locations.
-
-> project.name:
-> A character string holding the name of the project.
-
-> misc:
-> A list for storing miscellaneous information not fitting into other specific slots.
-
-### Export Data
-
-Download the Seurat object exactly as it exists in the current session, including metadata columns added here (Rename Clusters, Gene Based Cluster, Combination Based Cluster, Module Score). The original file on disk is never modified.
-
-1. **Step 1 (optional) – Filter Cells**: add one or more conditions with the `+` button; each condition keeps the selected levels of a cluster/metadata column. Conditions are combined as an intersection, and two rows on the same column are intersected as well.
-2. **Step 2 – Output format**: `.qs2` (compression level 0–3) or `.rds` (gzip / xz / none).
-3. **Step 3 – Options**: drop `scale.data` to shrink the file, drop empty factor levels, and record the export parameters in `obj@misc$SeuratExplorer$export`.
-
-The preview shows how many cells will be exported, how many were excluded because a filter column is `NA`, the estimated object size, and a per-level breakdown. Leaving the filters untouched exports the whole object.
-
-Exporting copies and serializes the object, so a large object takes a while and the page stays unresponsive until the browser starts downloading.
-
-For shared or multi-user deployments this page can be hidden with `launchSeuratExplorer(EnableObjectExport = FALSE)` (or `options(SeuratExplorerEnableObjectExport = FALSE)` before launching).
-
-### About
-
-You're reading the tutorial right now!
-
-## Data Preparation Tips
-
-### Preparing Your Seurat Object
-
-For the best experience with SeuratExplorer, ensure your Seurat object contains:
-
-1. **Required Elements:**
-   - At least one assay with data (`RNA`, `ATAC`, etc.)
-   - Dimensional reductions (`umap`, `tsne`, or `pca`)
-   - Cell metadata (`meta.data` slot) with cluster information
-
-2. **Recommended Elements:**
-   - Multiple cluster resolutions (e.g., `seurat_clusters` at different resolutions)
-   - Sample or batch information in metadata
-   - Cell type annotations (can be added interactively in the app)
-   - Quality control metrics (nCount_RNA, nFeature_RNA, percent.mt, etc.)
-
-3. **File Formats:**
-   - `.rds`: Standard R data format (smaller files, faster I/O)
-   - `.qs2`: QSZ compression format (better compression for large objects)
-
-4. **File Size Considerations:**
-   - Maximum upload size: 20GB (configurable via `MaxInputFileSize` parameter)
-   - For large datasets, consider subsetting or using data with fewer cells
-   - Use `.qs2` format for better compression of large objects
-
-### Example Preprocessing Code
-
+### Test Installation
 
 ``` r
-# Basic Seurat preprocessing
-library(Seurat)
-
-# Load your data
-seurat_obj <- Read10X(data.dir = "path/to/data")
-seurat_obj <- CreateSeuratObject(counts = seurat_obj)
-
-# Standard processing
-seurat_obj <- NormalizeData(seurat_obj)
-seurat_obj <- FindVariableFeatures(seurat_obj)
-seurat_obj <- ScaleData(seurat_obj)
-seurat_obj <- RunPCA(seurat_obj)
-seurat_obj <- RunUMAP(seurat_obj, dims = 1:30)
-
-# Clustering at multiple resolutions
-seurat_obj <- FindNeighbors(seurat_obj, dims = 1:30)
-seurat_obj <- FindClusters(seurat_obj, resolution = 0.4)
-seurat_obj <- FindClusters(seurat_obj, resolution = 0.8)
-
-# Save for SeuratExplorer
-saveRDS(seurat_obj, "my_seurat_object.rds")
-# or
-qs2::qs_save(seurat_obj, "my_seurat_object.qs2")
+library(SeuratExplorerServer)
+launchSeuratExplorerServer()
 ```
+
+This should launch a local instance with demo data. The default call
+uses `Encrypted = TRUE`, so sign in with the demo credentials `shiny` /
+`12345`; change them before exposing the app to other users.
+
+## Quick Start
+
+### Step 1: Prepare Your Data
+
+Organize your Seurat analysis results with the following structure:
+
+    project_directory/
+    ├── analysis_results/
+    │   ├── dataset1.rds              # Seurat object
+    │   ├── clustering_report.pdf     # Analysis report
+    │   ├── markers.csv               # Marker genes
+    │   └── figures/                  # Additional plots
+    │       ├── umap_plot.png
+    │       └── heatmap.pdf
+    └── secondary_analysis/           # Optional: cellranger outputs
+        └── raw_counts/
+
+### Step 2: Create Metadata File
+
+``` r
+library(SeuratExplorerServer)
+
+# Define sample metadata
+data_meta <- SeuratExplorerServer::initialize_metadata(
+  Reports.main = c("/path/to/analysis1", "/path/to/analysis2"),
+  Rds.path = c("dataset1.rds", "dataset2.rds"),
+  Reports.second = c(NA, "/path/to/cellranger"),
+  Sample.name = c("Dataset 1", "Dataset 2")
+)
+
+# Optional: Add custom parameters
+data_meta$Species <- c("Mouse", "Human")
+data_meta$Default.ClusterResolution <- c("res.0.4", "res.0.8")
+data_meta$Default.DimensionReduction <- c("umap", "tsne")  # one value per dataset
+data_meta$Description <- c("First dataset", "Second dataset")
+
+# Verify metadata
+check_metadata(parameters = data_meta)
+
+# Save metadata
+saveRDS(data_meta, file = "data_meta.rds")
+```
+
+### Step 3: Create Application
+
+Create `app.R` in your Shiny Server directory:
+
+``` r
+#!/usr/bin/env Rscript
+library(SeuratExplorerServer)
+
+# Optional: Set up credentials
+credentials <- data.frame(
+  user = "your_username",
+  password = "your_password",
+  stringsAsFactors = FALSE
+)
+
+# Launch the app
+launchSeuratExplorerServer(
+  Encrypted = TRUE,
+  credentials = credentials,
+  parameterfile = "data_meta.rds",
+  TechnicianEmail = "your-email@example.com",
+  TechnicianName = "Your Name",
+  PdfDpi = 72,   # 72 keeps the text/point proportions of the browser;
+                 # 96 makes the PDF page match the on-screen size
+  EnableObjectExport = FALSE,  # TRUE to let users download the full object
+  verbose = FALSE
+)
+```
+
+### Step 4: Access Your App
+
+Visit your app at: `http://your-server:port/app-directory/`
+
+## Using the Web Interface
+
+### Navigation at a Glance
+
+After opening a data app, the left sidebar provides the main entry
+points:
+
+| Menu | What you can do |
+|----|----|
+| **Dataset** | Switch between datasets, load the selected Seurat object, inspect its metadata and the current data overview, and view session information |
+| **Reports** | Generate/update the report directory and browse or download analysis reports |
+| **Comments** | Read and post dataset-specific comments, reply to other users, and (for technicians) resolve or delete comments |
+| **Explorer pages** | Run interactive analyses: dimension reduction, feature/violin/dot/heatmap plots, DEG analysis, correlation, and summary statistics |
+| **Settings** | Change the default species, dimension reduction, cluster resolution, assay, split level, and description for the current dataset. One dataset is edited at a time, and changes take effect after the app is restarted |
+
+The **Settings** entry appears only after a dataset has been loaded. The
+**Explorer** entries are provided by the `SeuratExplorer` package and
+behave the same way as in the standalone application.
+
+### Typical User Workflow
+
+1.  **Open the index page** and choose a dataset, or open the data app
+    URL directly.
+2.  **Log in** if the app is encrypted.
+3.  On the **Dataset** page, select a dataset and click **Load Data**.
+    Large objects may take a while; wait for the loading dialog to
+    close.
+4.  Use the **Explorer** pages to explore the data and download
+    publication-ready PDF figures.
+5.  Use **Reports** to open the analysis reports that accompany the
+    dataset.
+6.  Use **Comments** to ask a dataset-specific question, reply to an
+    existing thread, or follow up with the technician.
+7.  Administrators can use **Settings** to adjust defaults for the next
+    app start.
+
+## Comments / 留言与反馈
+
+### What the Comment Board Is For
+
+The **Comments** page is a lightweight discussion board attached to a
+data app. It is intended for dataset-specific communication, for
+example:
+
+- Asking how a cluster, sample, or metadata column was generated
+- Reporting a missing or unexpected report file
+- Discussing interpretation of a plot with the data curator
+- Leaving a request that other users of the same dataset can see and
+  follow
+
+It is **not** a replacement for GitHub Issues or direct email when the
+application itself is unavailable. For reproducible software bugs or
+feature requests, use [GitHub
+Issues](https://github.com/fentouxungui/SeuratExplorerServer/issues).
+For access, account, or data-loading problems, contact the technician
+configured through `TechnicianName` and `TechnicianEmail`.
+
+### How to Access the Comment Board
+
+1.  Open the data app from the index page, or navigate to its URL.
+2.  Sign in if the app was launched with `Encrypted = TRUE`.
+3.  In the left sidebar, click **Comments** (the speech-bubble icon).
+    You do not need to load a dataset first to read existing comments.
+4.  The page shows all visible comments for the app in threaded order,
+    with a sample filter at the top. Replies appear indented under their
+    parent comment.
+
+The comment board is part of the data app, so anyone who can access the
+app can read its comments. It does not have a separate password or
+per-comment visibility setting.
+
+### How to Post a Comment
+
+1.  (Optional) Choose a sample in **Filter by sample** to narrow the
+    list. This only changes what is displayed.
+2.  Scroll to **Add a Comment**.
+3.  The **Login name** is read-only and comes from the Shiny login. If
+    the app is not encrypted, it is shown as `(anonymous)`.
+4.  Enter an optional **real name**. When provided, it is displayed
+    instead of the login name.
+5.  Choose the **Data** that the comment belongs to. The currently
+    loaded dataset is selected by default when its name matches the
+    metadata.
+6.  Type the comment and click **Post Comment**.
+7.  A confirmation notification appears and the board refreshes.
+
+The default maximum comment length is **2000 characters**. Empty
+comments, comments without a selected dataset, and comments that exceed
+the limit are rejected with an error notification.
+
+### How to Reply to a Comment
+
+1.  Click **Reply** on the comment card you want to answer.
+2.  A “Replying to …” indicator appears above the form. Click **Cancel**
+    to clear it.
+3.  Enter your reply and click **Post Comment**.
+4.  Replies are displayed as an indented thread under the parent
+    comment. Deep threads are indented up to a fixed limit so that the
+    page remains readable.
+
+Replying to a comment does not require the same dataset to be selected
+in the sample filter; the reply keeps the parent relationship and is
+shown with a snippet of the parent comment.
+
+### Technician Actions: Resolve and Delete
+
+Technician privileges are controlled by `TechnicianUser`:
+
+- When `Encrypted = TRUE`, only login names listed in `TechnicianUser`
+  see the **Resolve** and **Delete** buttons. The default is `"admin"`.
+- When `Encrypted = FALSE`, every user is treated as a technician,
+  because there is no login identity to check.
+- **Resolve** marks a comment with a green `Resolved` label. It does not
+  hide the comment, and there is currently no in-app “unresolve” action.
+- **Delete** performs a soft delete: the comment is hidden from the
+  board but remains in the CSV with `deleted = TRUE`. This makes
+  accidental deletions recoverable by an administrator who edits the
+  file while the app is stopped.
+- There is currently no in-app edit action. To correct a comment, delete
+  it and post a new one, or ask the technician to update the CSV
+  directly.
+
+### Refresh, Storage, and Limits
+
+- The board polls the CSV file every **30 seconds** and updates when
+  another user has posted. A manual page refresh is not required.
+- Comments are stored in **UTF-8 CSV** with one row per comment. The
+  default location is `comments.csv` next to `parameterfile`; override
+  it with `CommentsFile`.
+- Writes use a file lock and an atomic temporary-file rename, so
+  concurrent comments from multiple users do not corrupt the file.
+- `MaxCommentLength` (default `2000`) limits the length of a single
+  comment.
+- `MaxCommentsFileSize` (default `5 * 1024^2`, i.e. 5 MB) limits the CSV
+  size. When the file exceeds the limit, a warning is shown and new
+  comments are disabled; existing comments can still be read.
+- Timestamps use the **server’s local time**.
+- Character cells that begin with `=`, `+`, `-`, or `@` are prefixed
+  before writing, so opening the CSV in a spreadsheet does not execute
+  them as formulas.
+
+Example configuration:
+
+``` r
+launchSeuratExplorerServer(
+  Encrypted = TRUE,
+  credentials = credentials,
+  parameterfile = "data_meta.rds",
+  CommentsFile = "/srv/SeuratExplorerServer-Data/project_1/comments.csv",
+  TechnicianUser = c("admin", "curator"),
+  MaxCommentLength = 2000,
+  MaxCommentsFileSize = 5 * 1024^2
+)
+```
+
+### Important Notes
+
+- **Comments are not private.** Every user who can open the app can read
+  the board. Do not post unpublished patient information, credentials,
+  or other sensitive content.
+- The CSV is stored as **plain text**. Protect the app directory with
+  filesystem permissions and serve the app over HTTPS if comments may
+  contain sensitive project information.
+- Keep `CommentsFile` outside the app’s `www/` directory. Files under
+  `www/` are served as static assets and could be downloaded directly.
+- The board has **no email or push notification**. Users see new
+  comments on the next 30-second refresh or page load.
+- Deleting a comment is a **soft delete**; it is hidden from the UI but
+  not erased from the CSV.
+- To reset the board, stop the app, archive or remove `comments.csv`,
+  and restart. Back up the file first if the discussion needs to be
+  retained.
+- Include `comments.csv` in backups together with `data_meta.rds`,
+  `Entry.csv`, and `credentials.rds`.
+- When running the built-in demo from a read-only package library, set
+  `CommentsFile` to a writable location; otherwise posting will fail.
+- The board is designed for dataset discussion, not for urgent
+  operational alerts. Use the technician contact or GitHub Issues for
+  outages and reproducible bugs.
+
+### Feedback Channels
+
+| Channel | Best for | Where |
+|----|----|----|
+| **Comments** tab | Dataset-specific questions, report issues, discussion with other users of the same app | Inside each data app |
+| **GitHub Issues** | Reproducible bugs, feature requests, documentation errors | [github.com/fentouxungui/SeuratExplorerServer/issues](https://github.com/fentouxungui/SeuratExplorerServer/issues) |
+| **Technician email** | Account/access problems, data loading failures, deployment questions | The address configured in `TechnicianEmail` |
+
+## Architecture
+
+### Directory Structure
+
+    ShinyServer/                          # site_dir defined in shiny-server.conf
+    ├── SeuratExplorerServer-Data/        # Directory for all data apps
+    │   ├── project_1/
+    │   │   ├── app.R                     # App launch script
+    │   │   ├── data_meta.rds             # Metadata file
+    │   │   ├── comments.csv              # Comment board (created on first comment)
+    │   │   └── www/
+    │   │       └── reports/              # Published reports (hard links / copies)
+    │   └── project_2/
+    │       ├── app.R
+    │       └── data_meta.rds
+    └── SeuratExplorerServer-Index/       # Index page for all apps
+        └── app.R                         # Index app with links to all projects
+
+### Key Components
+
+**Data Apps (`SeuratExplorerServer-Data/`)**
+
+- Individual Shiny apps for each project or analysis
+- Contains `app.R` and `data_meta.rds` files
+- Supports multiple datasets per app
+
+**Index App (`SeuratExplorerServer-Index/`)**
+
+- Central navigation page for all data apps
+- Table view with search and filtering
+- Links to external resources and publications
+
+## Database Deployment Guide
+
+### Phase 1: Configure Shiny Server
+
+1.  **Install Shiny Server**
+
+``` bash
+# Ubuntu/Debian
+sudo apt-get install r-base
+sudo su - -c "R -e \"install.packages('shiny')\""
+wget https://posit.co/download/shiny-server/amd64/ubuntu/22.04/present/latest.sh
+sudo bash latest.sh
+```
+
+2.  **Configure Site Directory**
+
+Edit `/etc/shiny-server/shiny-server.conf`:
+
+``` nginx
+# Define the site directory
+site_dir /home/your-user/ShinyServer;
+
+# Define the log directory
+log_dir /var/log/shiny-server;
+
+# Port
+port 3838;
+```
+
+### Phase 2: Create Credentials
+
+``` r
+# Create credentials file
+credentials <- data.frame(
+  user = c("researcher1", "researcher2", "admin"),
+  password = c("password1", "password2", "admin_pass"),
+  stringsAsFactors = FALSE
+)
+
+# For better security, use hashed passwords
+library(shinymanager)
+credentials <- data.frame(
+  user = c("researcher1", "researcher2"),
+  password = sapply(c("password1", "password2"), password_hash),
+  stringsAsFactors = FALSE
+)
+
+saveRDS(credentials, file = "credentials.rds")
+```
+
+### Phase 3: Build Data Apps
+
+For each analysis project, create a data app with metadata:
+
+``` r
+library(SeuratExplorerServer)
+
+# Example: Multiple datasets from a time-course experiment
+data_meta <- data.frame(
+  Reports.main = c(
+    "/data/timecourse/day0",
+    "/data/timecourse/day3",
+    "/data/timecourse/day7"
+  ),
+  Rds.path = c("day0_seurat.rds", "day3_seurat.rds", "day7_seurat.rds"),
+  Reports.second = c(
+    "/data/cellranger/day0",
+    "/data/cellranger/day3",
+    "/data/cellranger/day7"
+  ),
+  Sample.name = c("Day 0", "Day 3", "Day 7"),
+  Species = c("Mouse", "Mouse", "Mouse"),
+  Default.DimensionReduction = c("umap", "umap", "umap"),
+  Default.ClusterResolution = c("res.0.5", "res.0.5", "res.0.5"),
+  SplitOptions.MaxLevel = c(5, 5, 5),
+  Description = c(
+    "Baseline timepoint",
+    "Early response",
+    "Late response"
+  ),
+  stringsAsFactors = FALSE
+)
+
+# Verify and save
+check_metadata(parameters = data_meta)
+saveRDS(data_meta, file = "data_meta.rds")
+```
+
+### Phase 4: Create Index Page
+
+**Create Metadata CSV**
+
+``` r
+# Create index metadata
+entry_info <- data.frame(
+  DataType = c("scRNAseq", "scRNAseq", "scRNAseq"),
+  Species = c("Mouse", "Human", "Fly"),
+  Organ = c("Intestine", "Brain", "Gut"),
+  CellType = c("Epithelial", "Neurons", "EEs"),
+  scRNAseq.Method = c("10X Genomics", "Smart-seq2", "10X Genomics"),
+  Data.Link = c(
+    "http://your-server:3838/project_1/",
+    "http://your-server:3838/project_2/",
+    "http://your-server:3838/project_3/"
+  ),
+  Official.Link = c(
+    "https://example.com/project1",
+    "https://example.com/project2",
+    NA
+  ),
+  note = c(
+    "10,000 cells from 3 replicates",
+    "500 cells from patient samples",
+    "4,661 cells from female flies"
+  ),
+  Source = c("Smith et al., 2023", "Johnson et al., 2024", "Guo et al., 2019"),
+  Paper = c(
+    "Title of Paper 1",
+    "Title of Paper 2",
+    "Cellular Diversity of Drosophila Gut"
+  ),
+  Paper.Link = c(
+    "https://doi.org/10.xxxx/paper1",
+    "https://doi.org/10.xxxx/paper2",
+    "https://doi.org/10.1016/j.celrep.2019.11.048"
+  ),
+  stringsAsFactors = FALSE
+)
+
+write.csv(entry_info, file = "Entry.csv", row.names = FALSE)
+```
+
+**Create Index App**
+
+``` r
+#!/usr/bin/env Rscript
+library(shiny)
+library(shinydashboard)
+library(DT)
+
+# Helper function to create links
+create_links <- function(urls, label = "View") {
+  sapply(urls, function(url) {
+    if (url %in% c("", "-", NA)) {
+      return("-")
+    }
+    links <- unlist(strsplit(url, ";"))
+    link_tags <- paste0(
+      '<a href="', links, '" target="_blank">', label, '</a>'
+    )
+    paste(link_tags, collapse = "<br>")
+  }, USE.NAMES = FALSE)
+}
+
+# UI
+ui <- dashboardPage(
+  title = "scRNA-seq Database",
+  dashboardHeader(
+    title = strong("scRNA-seq Data Hub"),
+    titleWidth = 280
+  ),
+  dashboardSidebar(
+    width = 280,
+    sidebarMenu(
+      menuItem(strong("Browse Data"), tabName = "data", icon = icon("database"))
+    )
+  ),
+  dashboardBody(
+    tags$style(HTML("@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');")),
+    tabItems(
+      tabItem(
+        tabName = "data",
+        fluidRow(
+          box(
+            title = "Available Datasets",
+            width = 12,
+            status = "primary",
+            solidHeader = TRUE,
+            DT::dataTableOutput("dataTable")
+          )
+        )
+      )
+    )
+  )
+)
+
+# Server
+server <- function(input, output, session) {
+  # Load index data
+  indexData <- read.csv("Entry.csv", stringsAsFactors = FALSE)
+
+  # Create links
+  indexData$Data.Link <- create_links(indexData$Data.Link, "View Data")
+  indexData$Official.Link <- create_links(indexData$Official.Link, "External")
+  indexData$Paper.Link <- create_links(indexData$Paper.Link, "Paper")
+
+  # Render table
+  output$dataTable <- DT::renderDataTable({
+    DT::datatable(
+      indexData,
+      escape = FALSE,
+      options = list(
+        pageLength = 15,
+        scrollX = TRUE,
+        order = list(list(1, 'asc'))
+      )
+    )
+  })
+}
+
+shinyApp(ui, server)
+```
+
+## Configuration
+
+### Launch Parameters
+
+`launchSeuratExplorerServer()` accepts the following parameters:
+
+| Parameter | Type | Default | Description |
+|----|----|----|----|
+| `Encrypted` | logical | `TRUE` | Enable password protection |
+| `credentials` | data.frame | See below | User credentials for authentication |
+| `parameterfile` | character | Auto (demo) | Path to the metadata RDS file |
+| `PdfDpi` | numeric | `72` | DPI used for PDF figure export. `72` keeps browser text/point proportions; `96` matches the on-screen page size |
+| `EnableObjectExport` | logical | `FALSE` | Show the **Export Data** page, which lets users download the full Seurat object. Leave `FALSE` for shared deployments unless object export is intended |
+| `TechnicianEmail` | character | `"zhangyongchao@nibs.ac.cn"` | Contact email for support |
+| `TechnicianName` | character | `"ZhangYongchao"` | Contact name for support |
+| `ReductionKeyWords` | character | `c("umap", "tsne", "pca")` | Keywords for dimension reduction |
+| `ReportsFileTypes` | character | 27 types | File types to include in reports |
+| `DefaultSplitMaxLevel` | integer | `6` | Max levels for split options |
+| `SupportedFileTypes` | character | `c("rds", "qs2")` | Seurat file formats to support |
+| `CommentsFile` | character | `NULL` | CSV file storing the comment board; defaults to `comments.csv` next to `parameterfile` |
+| `TechnicianUser` | character | `"admin"` | Login usernames allowed to delete/mark-resolve comments (ignored when `Encrypted = FALSE`) |
+| `MaxReportFileSize` | numeric | `100 * 1024^2` | Max size (bytes) of a report file that will be copied; larger files are skipped. `Inf` = no limit |
+| `MaxCommentLength` | integer | `2000` | Maximum number of characters in a single comment |
+| `MaxCommentsFileSize` | numeric | `5 * 1024^2` | Maximum size (bytes) of the comment CSV. When exceeded, new comments are disabled. `Inf` = no limit |
+| `verbose` | logical | `FALSE` | Print debug messages |
+
+### Default Credentials
+
+If `Encrypted = TRUE` but no credentials are provided:
+
+``` r
+data.frame(
+  user = "shiny",
+  password = "12345",
+  stringsAsFactors = FALSE
+)
+```
+
+**⚠️ Warning**: Always change default credentials in production!
+
+### Custom Report File Types
+
+Specify which file types to include in the report browser:
+
+``` r
+launchSeuratExplorerServer(
+  ReportsFileTypes = c(
+    # Documents
+    "pdf", "html", "md",
+    # Images
+    "png", "svg", "tiff",
+    # Data
+    "csv", "xlsx"
+  )
+)
+```
+
+## Screenshots
+
+### Index Page - Dataset Browser
+
+<div class="figure">
+
+<img src="inst/extdata/www/index.png" alt="Database index page with all available datasets" width="100%" />
+<p class="caption">
+
+Database index page with all available datasets
+</p>
+
+</div>
+
+### Login Interface
+
+<div class="figure">
+
+<img src="inst/extdata/www/login.png" alt="Secure login for encrypted apps" width="50%" />
+<p class="caption">
+
+Secure login for encrypted apps
+</p>
+
+</div>
+
+### Data Selection
+
+<div class="figure">
+
+<img src="inst/extdata/www/select-data.png" alt="Select and switch between multiple datasets" width="100%" />
+<p class="caption">
+
+Select and switch between multiple datasets
+</p>
+
+</div>
+
+### Report Browser
+
+<div class="figure">
+
+<img src="inst/extdata/www/reports.png" alt="Browse and download analysis reports" width="100%" />
+<p class="caption">
+
+Browse and download analysis reports
+</p>
+
+</div>
+
+### Comments
+
+<div class="figure">
+
+<img src="inst/extdata/www/comments.png" alt="Comment board with sample filtering, threaded replies, and technician actions" width="100%" />
+<p class="caption">
+
+Comment board with sample filtering, threaded replies, and technician
+actions
+</p>
+
+</div>
+
+### Settings Configuration
+
+<div class="figure">
+
+<img src="inst/extdata/www/settings.png" alt="Customize default parameters for each dataset" width="100%" />
+<p class="caption">
+
+Customize default parameters for each dataset
+</p>
+
+</div>
+
+## System Requirements
+
+### Hardware
+
+**Minimum**
+
+- CPU: 4 cores
+- RAM: 16 GB
+- Storage: 100 GB
+
+**Recommended**
+
+- CPU: 8+ cores
+- RAM: 32+ GB
+- Storage: 500+ GB SSD
+
+### Software
+
+| Component | Version | Notes |
+|----|----|----|
+| R | \>= 3.5.0 | Required |
+| Shiny Server | Latest | For deployment; local `runApp()` is supported for testing |
+| Seurat | \>= 4.0.0 | Core dependency |
+| SeuratExplorer | \>= 0.1.0 | Core dependency; install from GitHub |
+| shinymanager | Latest | Optional password protection |
+| filelock | Latest | Required for safe concurrent comment writes |
+| qs2 | Optional | Needed only when loading `.qs2` Seurat objects |
+
+### Operating System
+
+- **Linux** (Ubuntu 20.04+, CentOS 7+, RHEL 7+): Fully supported
+- **macOS**: Development only
+- **Windows**: Development only
+
+### Network
+
+- **Port**: Default 3838 (configurable)
+- **Bandwidth**: 100+ Mbps recommended for multiple users
+
+## Troubleshooting
+
+### Common Issues
+
+#### 1. App Won’t Start
+
+**Symptoms**: Browser shows “Application not found” or error page
+
+**Solutions**:
+
+``` bash
+# Check Shiny Server status
+sudo systemctl status shiny-server
+
+# Restart Shiny Server
+sudo systemctl restart shiny-server
+
+# Check logs
+sudo tail -f /var/log/shiny-server/*
+```
+
+#### 2. Data Not Loading
+
+**Symptoms**: Data selection dropdown empty or loading fails
+
+**Solutions**:
+
+``` r
+# Verify metadata file
+data_meta <- readRDS("data_meta.rds")
+check_metadata(parameters = data_meta)
+
+# Check file paths
+file.exists(data_meta$Reports.main)
+file.exists(data_meta$Rds.full.path)
+```
+
+#### 3. Reports Not Showing
+
+**Symptoms**: Report browser shows “No reports available” or report
+links return “Not Found”
+
+**Solutions**:
+
+``` r
+# Check if report files exist
+list.files(data_meta$Reports.main, pattern = "\\.pdf$")
+
+# Verify file types are supported
+launchSeuratExplorerServer(
+  ReportsFileTypes = c("pdf", "png", "csv")  # Add your types
+)
+```
+
+- **Large files are skipped**: files that need to be copied
+  (cross-filesystem) and exceed `MaxReportFileSize` (default 100 MB) are
+  silently skipped. Raise the limit with
+  `launchSeuratExplorerServer(MaxReportFileSize = 200 * 1024^2)` or
+  disable it with `Inf`.
+- **Write permission**: the Shiny process must be able to write
+  `<app_dir>/www/reports/`. Check
+  `sudo chown -R shiny:shiny <app_dir>/www` if report files are not
+  created.
+- **Shiny Server ≥ 1.5.7**: report files are published as hard links /
+  copies inside `www/reports/` (not symlinks), so they are served
+  correctly on current Shiny Server versions.
+
+#### 4. Permission Errors
+
+**Symptoms**: “Access denied” or “Permission denied” errors
+
+**Solutions**:
+
+``` bash
+# Fix file permissions
+sudo chown -R shiny:shiny /path/to/ShinyServer
+sudo chmod -R 755 /path/to/ShinyServer
+
+# Check data directory permissions
+ls -la /path/to/analysis/
+```
+
+#### 5. Out of Memory Errors
+
+**Symptoms**: App crashes when loading large datasets
+
+**Solutions**:
+
+- Increase R memory limit in `Rprofile`:
+
+  ``` r
+  # In /etc/R/Rprofile.site
+  options(memory.limit = 32000)
+  ```
+
+- Use `.qs2` format instead of `.rds` for better compression
+
+- Subset large datasets before loading
+
+#### 6. Comments Not Updating or Posting
+
+**Symptoms**: A new comment does not appear, the **Post Comment** button
+is missing, or posting returns an error.
+
+**Solutions**:
+
+- Wait for the next 30-second refresh, or reload the page once.
+- Confirm that `CommentsFile` (default `<app_dir>/comments.csv`) and its
+  directory are writable by the Shiny process.
+- When using the built-in demo, the package library may be read-only.
+  Pass a writable `CommentsFile = "/path/to/comments.csv"` to
+  `launchSeuratExplorerServer()`.
+- Check the board size. If `comments.csv` exceeds `MaxCommentsFileSize`,
+  new posts are disabled and a warning banner is shown; archive the CSV
+  or raise the limit, then restart the app.
+- If **Resolve** and **Delete** are missing, confirm that the login name
+  is listed in `TechnicianUser` and that `Encrypted = TRUE`.
+- Do not edit `comments.csv` by hand while the app is running. Stop the
+  app first and keep a backup, because an invalid CSV will prevent the
+  board from loading.
+
+### Debug Mode
+
+Enable verbose logging for troubleshooting:
+
+``` r
+launchSeuratExplorerServer(
+  verbose = TRUE  # Prints detailed debug messages
+)
+```
+
+Check R console output for detailed error information.
 
 ## FAQ
 
-**Q: Can I use SeuratExplorer with Seurat v3 objects?**
+### Q: Can I use SeuratExplorerServer without Shiny Server?
 
-A: Yes! SeuratExplorer automatically updates old Seurat objects when loading. However, for very old versions (v2 or earlier), manual update using `UpdateSeuratObject()` may be required before use.
+A: Yes, you can run it locally with `launchSeuratExplorerServer()`.
+However, Shiny Server is recommended for production deployments as it
+provides better performance, stability, and multi-user support.
 
-**Q: Is my data uploaded to any server?**
+### Q: How do I add a new dataset to an existing app?
 
-A: No. When running locally (`launchSeuratExplorer()`), all data stays on your computer. Only when deployed on a Shiny Server would data be uploaded to that server.
+A: Update the `data_meta.rds` file with the new dataset information.
+Copy the column structure from an existing row so that every metadata
+field remains present:
 
-**Q: Can I save my analysis results?**
+``` r
+# Load existing metadata
+data_meta <- readRDS("data_meta.rds")
 
-A: Yes! Every plot can be downloaded as a vector PDF sized to match what you see in the browser (see [Plot export size](#plot-export-size)). Analysis results (DEGs, top expressed features, feature summary, feature correlation) can be downloaded as CSV or Excel files, and each result table carries a one-line record of the analysis and parameters that produced it. Cluster name mappings can also be exported.
+# Start from the existing schema, then overwrite the new dataset's values
+new_row <- data_meta[1, , drop = FALSE]
+new_row[1, ] <- NA
+new_row$Reports.main <- "/path/to/new/dataset"
+new_row$Rds.path <- "new_data.rds"
+new_row$Reports.second <- NA
+new_row$Sample.name <- "New Dataset"
+new_row$Species <- "Mouse"
+new_row$Default.Assay <- "RNA"
+new_row$Default.DimensionReduction <- "umap"
+new_row$Default.ClusterResolution <- "res.0.5"
+new_row$SplitOptions.MaxLevel <- 6
+new_row$Description <- "New dataset"
 
-**Q: What's the difference between the two "Top Expressed Features" methods?**
+# Rebuild derived paths and validate before saving
+data_meta <- rbind(data_meta, new_row)
+data_meta <- check_metadata(parameters = data_meta)
+saveRDS(data_meta, "data_meta.rds")
+```
 
-A:
-- **Find Top Genes by Cell**: Identifies genes that are highly expressed in individual cells, useful for finding cell-specific markers
-- **Find Top Genes by Mean UMI**: Finds genes with high average expression across all cells in a cluster, useful for identifying cluster characteristics
+### Q: Can different users have different credentials?
 
-**Q: How do I add custom color palettes?**
+A: Yes, specify multiple users in the credentials data frame:
 
-A: While SeuratExplorer includes many predefined color palettes, you can use the `getColors()` function in your own R scripts to access these palettes for custom visualizations.
+``` r
+credentials <- data.frame(
+  user = c("user1", "user2", "user3"),
+  password = c("pass1", "pass2", "pass3"),
+  stringsAsFactors = FALSE
+)
+```
 
-## Key related packages
+### Q: What’s the maximum file size for Seurat objects?
 
-### Core Dependencies
+A: There’s no hard limit, but practical considerations apply:
 
-- [satijalab/seurat](https://github.com/satijalab/seurat): Seurat is an R toolkit for single cell genomics, developed and maintained by the Satija Lab at NYGC. SeuratExplorer builds upon Seurat's powerful analysis capabilities to provide interactive visualization.
+- **\< 5 GB**: Fast loading, good performance
+- **5-20 GB**: Moderate loading time, acceptable performance
+- **\> 20 GB**: Long loading times, consider subsetting
 
-- [rstudio/shiny](https://shiny.posit.co/): Shiny is an R package that makes it easy to build interactive web apps straight from R. SeuratExplorer uses Shiny to create its interactive dashboard.
+### Q: How do I backup the database?
 
-### Visualization Dependencies
+A: Backup these components:
 
-- [ggplot2](https://ggplot2.tidyverse.org/): A system for declaratively creating graphics, based on "The Grammar of Graphics". SeuratExplorer uses ggplot2 for all its visualizations.
+1.  **Metadata files** (`data_meta.rds`, `Entry.csv`, `credentials.rds`)
+2.  **Comment board** (`comments.csv`, or the path configured in
+    `CommentsFile`)
+3.  **Seurat objects** (original `.rds`/`.qs2` files)
 
-- [ComplexHeatmap](https://jokergoo.github.io/ComplexHeatmap/reference/Heatmap.html): Bioconductor package for making complex heatmaps with annotations.
+``` bash
+# Example backup script
+tar -czf seurat_db_backup_$(date +%Y%m%d).tar.gz \
+  /path/to/ShinyServer/ \
+  /path/to/analysis_data/
+```
 
-- [shinydashboard](https://rstudio.github.io/shinydashboard/): Create dashboards with Shiny. SeuratExplorer uses this for its admin-style interface.
+### Q: Where are comments stored, and how do I back them up?
 
-### Related Projects
+A: Comments are stored in a UTF-8 CSV file. By default it is
+`comments.csv` next to `parameterfile`; use `CommentsFile` to put it on
+a dedicated volume. Include it in the backup set described above. To
+reset the board, stop the app, archive or remove the CSV, and restart.
 
-- [Hla-Lab/SeuratExplorer](https://github.com/rwcrocker/SeuratExplorer/): An interactive R shiny application for exploring scRNAseq data processed in Seurat (another implementation with similar goals).
+### Q: Who can delete or resolve comments?
 
-- [junjunlab/scRNAtoolVis](https://github.com/junjunlab/scRNAtoolVis): Some useful functions to make your scRNA-seq plots more beautiful. Some code from this package has been adapted in SeuratExplorer.
+A: When `Encrypted = TRUE`, only login names listed in `TechnicianUser`
+(default `"admin"`) see the **Resolve** and **Delete** buttons. When
+`Encrypted = FALSE`, there is no login identity to check and every user
+is treated as a technician. Change `TechnicianUser` at launch time and
+restart the app.
 
-- [rstudio/shiny-server](https://github.com/rstudio/shiny-server): Shiny Server is a server program that makes Shiny applications available over the web. Use this to deploy SeuratExplorer on a server for multi-user access.
+### Q: Why can’t I post a comment?
 
-## Contributing and Support
+A: Check the following:
 
-### Getting Help
+- The comment is not empty and is within `MaxCommentLength`.
+- A dataset is selected in the **Data** field.
+- The board has not reached `MaxCommentsFileSize`. If the warning banner
+  is shown, ask the technician to archive the CSV.
+- The Shiny process can write to `CommentsFile` and its directory.
 
-- **Documentation**: See function documentation with `?function_name` in R
-- **Issues**: Report bugs or request features at [GitHub Issues](https://github.com/fentouxungui/SeuratExplorer/issues)
-- **WeChat**: Follow [微信公众号：分析力工厂](https://mp.weixin.qq.com/s/lpvI9OnyN95amOeVGmeyMQ) for tutorials and updates in Chinese
+### Q: Do comments send email notifications?
 
-### Citation
+A: No. The board has no email or push notification. New comments from
+other users appear on the next 30-second refresh or page load. Use the
+technician email for urgent issues.
 
-If you use SeuratExplorer in your research, please cite:
+### Q: Can users edit a comment after posting?
 
-```bibtex
-@software{seuratexplorer2025,
-  title = {SeuratExplorer: An Shiny App for Exploring scRNA-seq Data Processed in Seurat},
+A: There is no in-app edit action. Only technicians can delete comments
+(their own or other users’); regular users should ask a technician to
+delete the outdated comment and then post a corrected one. Deletion is a
+soft delete, so the row remains in the CSV.
+
+### Q: Can I customize the UI appearance?
+
+A: Yes. The UI is defined in `R/ui.R` and the server logic in
+`R/server.R`; fork the repository, adjust the `shinydashboard` layout
+and CSS, then rebuild and redeploy the package. Keep custom changes on a
+branch so upstream updates remain easy to merge.
+
+## Security and Privacy
+
+- **Change the default credentials.** The fallback account is `shiny` /
+  `12345`; it must never be used on a public deployment.
+- **Prefer hashed passwords.** `shinymanager` can check a credential
+  database containing hashed passwords; see its documentation for the
+  hashing helper that matches your installed version, and store
+  `credentials.rds` with restrictive permissions.
+- **Use HTTPS.** Password protection and comments travel over the
+  network; put the app behind an HTTPS reverse proxy (for example,
+  nginx) rather than exposing plain HTTP.
+- **Protect the filesystem.** The Seurat objects, report files,
+  metadata, credentials, and `comments.csv` are ordinary files. Restrict
+  access to the Shiny service account and backups.
+- **Comments are plain text and visible to all app users.** Do not post
+  patient identifiers, credentials, or unpublished sensitive data.
+- **Object export is opt-in.** `EnableObjectExport = FALSE` hides the
+  page that downloads the full Seurat object. Enable it only when users
+  are allowed to receive the complete object.
+- **Reports may expose source data.** Report directories can contain
+  CSVs, figures, and analysis outputs; review them before publishing an
+  app.
+- **Backups contain the same information.** Encrypt backup archives if
+  the underlying data is sensitive.
+
+## Version History
+
+The current development version is **0.1.10** (see `DESCRIPTION`). The
+package does not keep a separate `NEWS.md`; the authoritative history is
+the GitHub tag and commit history:
+
+- [Tags](https://github.com/fentouxungui/SeuratExplorerServer/tags)
+- [Commits](https://github.com/fentouxungui/SeuratExplorerServer/commits/main)
+- [Issues](https://github.com/fentouxungui/SeuratExplorerServer/issues)
+
+Highlights of the current `0.1.x` series include:
+
+- A file-locked, threaded **comment board** with technician
+  resolve/delete actions and configurable length/size limits.
+- Report browsing based on hard links with a copy fallback, including
+  `MaxReportFileSize` protection and compatibility with Shiny Server ≥
+  1.5.7.
+- Configurable **PDF DPI** and an opt-in **Export Data** page.
+- Multi-dataset switching, encrypted access, and per-dataset
+  initialization settings.
+- UI accessibility, contrast, touch-target, and responsive-layout
+  improvements.
+- Optional `.qs2` support alongside `.rds`.
+
+Because the package is still pre-1.0, minor releases may change function
+arguments or UI behavior. Pin a commit or tag in production deployments
+and read the commit history before upgrading.
+
+## Contributing
+
+We welcome contributions! Please see our guidelines:
+
+### Reporting Issues
+
+- Use [GitHub
+  Issues](https://github.com/fentouxungui/SeuratExplorerServer/issues)
+- Include: R version, package version, error messages, and minimal
+  reproducible example
+
+### Contributing Code
+
+1.  Fork the repository
+2.  Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3.  Commit your changes (`git commit -m 'Add AmazingFeature'`)
+4.  Push to the branch (`git push origin feature/AmazingFeature`)
+5.  Open a Pull Request
+
+### Documentation
+
+- Improve function documentation with Roxygen2 comments
+- Add examples to help files
+- Update vignettes and tutorials
+
+### Before Submitting a Pull Request
+
+- Run `R CMD check` (or at least `devtools::check()`) and fix new
+  warnings/notes where possible.
+- Run `devtools::document()` if you changed roxygen comments, and commit
+  the generated `man/` and `NAMESPACE` changes.
+- Edit **`README.Rmd`**, not `README.md`, then regenerate `README.md`
+  with `rmarkdown::render()`.
+- Include a short description of the user-visible change, the problem it
+  solves, and any configuration or migration notes.
+- Do not commit credentials, private datasets, comment CSVs, logs, or
+  generated report directories.
+- For UI changes, include a screenshot or a short recording when
+  practical.
+
+## Citation
+
+If you use SeuratExplorerServer in your research, please cite:
+
+``` bibtex
+@software{seuratexplorerserver2025,
+  title = {SeuratExplorerServer: Build Your Own scRNA-seq Database},
   author = {Zhang, Yongchao},
   year = {2025},
-  url = {https://github.com/fentouxungui/SeuratExplorer},
-  note = {R package version 0.1.9}
+  url = {https://github.com/fentouxungui/SeuratExplorerServer},
+  note = {R package version 0.1.10}
 }
 ```
 
-### License
+## License
 
-This package is licensed under GPL (>= 3). See [LICENSE.md](LICENSE.md) for details.
+This package is licensed under **GPL (\>= 3)**. See
+[LICENSE.md](LICENSE.md) for details.
+
+Third-party packages used by SeuratExplorerServer (including Seurat,
+SeuratExplorer, Shiny, shinymanager, and filelock) remain under their
+own licenses. Check their license terms before redistributing a bundled
+deployment.
 
 ## Acknowledgments
 
-SeuratExplorer is built upon excellent work by:
+SeuratExplorerServer is built upon excellent work by:
 
-- The Seurat development team (Satija Lab)
-- The RStudio/Shiny team
-- The Bioconductor community
-- All contributors and users who provide feedback and suggestions
-
-## 中文介绍
-
-[微信公众号： 分析力工厂](https://mp.weixin.qq.com/s/lpvI9OnyN95amOeVGmeyMQ)
+- **Seurat team** (Satija Lab) for the foundational single-cell analysis
+  framework
+- **RStudio/Shiny team** for the web application framework
+- **SeuratExplorer** for providing comprehensive visualization tools
+- **shinymanager** for authentication functionality
+- **Bioconductor community** for genomic data tools
+- All users and contributors who provide feedback and suggestions
 
 ## Session Info
 
+    #> R version 4.6.1 (2026-06-24 ucrt)
+    #> Platform: x86_64-w64-mingw32/x64
+    #> Running under: Windows 11 x64 (build 26300)
+    #> 
+    #> Matrix products: default
+    #>   LAPACK version 3.12.1
+    #> 
+    #> locale:
+    #> [1] LC_COLLATE=Chinese (Simplified)_China.utf8 
+    #> [2] LC_CTYPE=Chinese (Simplified)_China.utf8   
+    #> [3] LC_MONETARY=Chinese (Simplified)_China.utf8
+    #> [4] LC_NUMERIC=C                               
+    #> [5] LC_TIME=Chinese (Simplified)_China.utf8    
+    #> 
+    #> time zone: Asia/Shanghai
+    #> tzcode source: internal
+    #> 
+    #> attached base packages:
+    #> [1] stats     graphics  grDevices utils     datasets  methods   base     
+    #> 
+    #> loaded via a namespace (and not attached):
+    #>  [1] compiler_4.6.1    fastmap_1.2.0     cli_3.6.6         tools_4.6.1      
+    #>  [5] htmltools_0.5.9   otel_0.2.0        rstudioapi_0.19.0 yaml_2.3.12      
+    #>  [9] rmarkdown_2.32    knitr_1.52        xfun_0.60         digest_0.6.39    
+    #> [13] rlang_1.3.0       evaluate_1.0.5
 
+## 中文介绍
+
+[微信公众号：分析力工厂](https://mp.weixin.qq.com/s/g612UEp3DZF-oOHUY13BDA)
+
+SeuratExplorerServer 是一个用于构建单细胞转录组数据库的 R
+包，允许生物信息学工程师部署多个交互式网页应用，实现数据共享、加密访问、报告管理等功能。
+
+### 主要特点
+
+- 🔐 加密访问：保护未发表数据
+- 🔄 多数据切换：同一应用管理多个数据集
+- 📊 报告浏览：自动整理分析报告
+- 💬 留言板：用户可针对数据集留言、回复，技术员可删除/标记已解决
+- ⚙️ 自定义配置：设置默认参数
+- 🚀 集成 SeuratExplorer：完整的可视化分析功能
+
+### 留言与反馈（Comments）
+
+每个数据应用左侧导航栏中的 **Comments** 页面是一个针对数据集的留言板：
+
+1.  打开数据应用并登录（若启用了加密访问）。
+2.  点击左侧 **Comments**。
+3.  可用 **Filter by sample** 按数据集筛选留言。
+4.  在 **Add a Comment**
+    中填写内容；登录名只读，真实姓名可选，并选择留言所属的数据集。
+5.  点击 **Post Comment** 发布。
+6.  点击某条留言的 **Reply**
+    可以回复；回复会以缩进形式显示在父留言下方。
+
+注意事项：
+
+- 留言默认保存在 `parameterfile` 同目录下的 `comments.csv`，也可通过
+  `CommentsFile` 指定位置。文件使用 UTF-8
+  编码，并采用文件锁和原子写入，支持多用户同时留言。
+- 默认单条留言最多 **2000** 字符，留言板 CSV 最大 **5
+  MB**；超过大小限制后会停止接收新留言，但已有留言仍可查看。可通过
+  `MaxCommentLength` 和 `MaxCommentsFileSize` 调整。
+- 技术员（`TechnicianUser`，默认 `admin`）可以 **Resolve** 或 **Delete**
+  留言；当 `Encrypted = FALSE` 时，所有用户都被视为技术员。
+- 删除是软删除：留言从页面隐藏，但仍保留在 CSV
+  中。应用内不支持编辑留言。
+- 留言板每 **30 秒**自动刷新；没有邮件或推送通知。
+- 所有能访问该应用的用户都能看到留言，请勿发布患者隐私、账号密码或其他敏感信息。
+- 应用故障、可复现的软件 bug 或功能建议请使用 GitHub
+  Issues；账号、访问或数据加载问题请联系 `TechnicianEmail`。
+
+### 安装与运行
+
+``` r
+# 安装依赖与包
+devtools::install_github("fentouxungui/SeuratExplorer")
+devtools::install_github("fentouxungui/SeuratExplorerServer")
+
+# 使用内置演示数据在本地运行
+library(SeuratExplorerServer)
+launchSeuratExplorerServer()
 ```
-#> R version 4.6.1 (2026-06-24 ucrt)
-#> Platform: x86_64-w64-mingw32/x64
-#> Running under: Windows 11 x64 (build 26200)
-#> 
-#> Matrix products: default
-#>   LAPACK version 3.12.1
-#> 
-#> locale:
-#> [1] LC_COLLATE=Chinese (Simplified)_China.utf8 
-#> [2] LC_CTYPE=Chinese (Simplified)_China.utf8   
-#> [3] LC_MONETARY=Chinese (Simplified)_China.utf8
-#> [4] LC_NUMERIC=C                               
-#> [5] LC_TIME=Chinese (Simplified)_China.utf8    
-#> 
-#> time zone: Asia/Shanghai
-#> tzcode source: internal
-#> 
-#> attached base packages:
-#> [1] stats     graphics  grDevices utils     datasets  methods   base     
-#> 
-#> other attached packages:
-#> [1] shiny_1.14.0                SeuratExplorerServer_0.1.10
-#> 
-#> loaded via a namespace (and not attached):
-#>   [1] RColorBrewer_1.1-3    rstudioapi_0.19.0     jsonlite_2.0.0       
-#>   [4] billboarder_0.5.1     magrittr_2.0.5        shinyjqui_0.4.1      
-#>   [7] farver_2.1.2          ragg_1.5.2            vctrs_0.7.3          
-#>  [10] memoise_2.0.1         askpass_1.2.1         htmltools_0.5.9      
-#>  [13] sass_0.4.10           sctransform_0.4.3     parallelly_1.48.0    
-#>  [16] KernSmooth_2.23-26    bslib_0.12.0          htmlwidgets_1.6.4    
-#>  [19] ica_1.0-3             fontawesome_0.5.3     plyr_1.8.9           
-#>  [22] cachem_1.1.0          commonmark_2.0.0      igraph_2.3.3         
-#>  [25] mime_0.13             lifecycle_1.0.5       pkgconfig_2.0.3      
-#>  [28] colourpicker_1.3.0    Matrix_1.7-5          R6_2.6.1             
-#>  [31] fastmap_1.2.0         future_1.75.0         digest_0.6.39        
-#>  [34] patchwork_1.3.2       shinycssloaders_1.1.0 Seurat_6.0.0         
-#>  [37] RSpectra_0.16-2       irlba_2.3.7           textshaping_1.0.5    
-#>  [40] crosstalk_1.2.2       RSQLite_3.53.3        labeling_0.4.3       
-#>  [43] progressr_1.0.0       httr_1.4.9            compiler_4.6.1       
-#>  [46] bit64_4.8.6           withr_3.0.3           S7_0.2.2             
-#>  [49] DBI_1.3.0             fastDummies_1.7.6     R.utils_2.13.0       
-#>  [52] MASS_7.3-65           openssl_2.4.2         tools_4.6.1          
-#>  [55] otel_0.2.0            httpuv_1.6.17         future.apply_1.20.2  
-#>  [58] R.oo_1.27.1           glue_1.8.1            promises_1.5.0       
-#>  [61] grid_4.6.1            Rtsne_0.17            cluster_2.1.8.2      
-#>  [64] reshape2_1.4.5        generics_0.1.4        gtable_0.3.6         
-#>  [67] R.methodsS3_1.8.2     shinyBS_0.65.0        tidyr_1.3.2          
-#>  [70] data.table_1.18.6.1   sp_2.2-3              RcppAnnoy_0.0.23     
-#>  [73] ggrepel_0.9.8         shinymanager_1.1.0    RANN_2.6.3           
-#>  [76] pillar_1.11.1         markdown_2.0          stringr_1.6.0        
-#>  [79] spam_2.11-4           RcppHNSW_0.7.0        limma_3.68.5         
-#>  [82] later_1.4.8           dplyr_1.2.1           lattice_0.22-9       
-#>  [85] bit_4.6.0             tidyselect_1.2.1      miniUI_0.1.2         
-#>  [88] pbapply_1.7-5         knitr_1.52            gridExtra_2.3.1      
-#>  [91] litedown_0.11         scattermore_1.2       xfun_0.60            
-#>  [94] shinydashboard_0.7.3  pls_2.9-0             statmod_1.5.2        
-#>  [97] matrixStats_1.5.0     DT_0.34.0             stringi_1.8.9        
-#> [100] scrypt_0.1.6          yaml_2.3.12           shinyWidgets_0.9.1   
-#> [103] evaluate_1.0.5        codetools_0.2-20      data.tree_1.2.0      
-#> [106] tibble_3.3.1          cli_3.6.6             uwot_0.2.5           
-#> [109] systemfonts_1.3.2     xtable_1.8-8          jquerylib_0.1.4      
-#> [112] Rcpp_1.1.2            SeuratExplorer_0.1.12 globals_0.19.1       
-#> [115] png_0.1-9             parallel_4.6.1        ggplot2_4.0.3        
-#> [118] blob_1.3.0            presto_1.1.0          dotCall64_1.2        
-#> [121] ggalluvial_0.12.6     listenv_1.0.0         scales_1.4.0         
-#> [124] ggridges_0.5.7        SeuratObject_5.4.0    purrr_1.2.2          
-#> [127] rlang_1.3.0           cowplot_1.2.0         shinyjs_2.1.1
-```
+
+生产环境建议使用 Shiny Server，并按英文部分的 **Installation**、**Quick
+Start**、**Configuration** 章节配置 `data_meta.rds`、`credentials` 和
+`app.R`。当前版本为 **0.1.10**；更详细的更新记录见 GitHub 的 tags 和
+commits。
+
+### 相关链接
+
+- **GitHub**: <https://github.com/fentouxungui/SeuratExplorerServer>
+- **在线演示**:
+  <http://netinfo.nibs.ac.cn:666/SeuratExplorerServer-Index/>
+- **问题反馈**: [GitHub
+  Issues](https://github.com/fentouxungui/SeuratExplorerServer/issues)
+
+------------------------------------------------------------------------
+
+**Made with ❤️ for the single-cell community**
