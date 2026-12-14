@@ -241,7 +241,9 @@ ui <-  function(Encrypted.app, TechnicianEmail = "zhangyongchao@nibs.ac.cn", Tec
                                    div(
                                      style = "background: #eff6ff; border: 1px solid #3b82f6; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 6px; margin-bottom: 20px;",
                                      h5(icon("info-circle"), "Current Data Information", style = "color: #1D4ED8; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;"),
-                                     verbatimTextOutput(outputId = "InfoForDataOpened")
+                                     verbatimTextOutput(outputId = "InfoForDataOpened"),
+                                     tags$hr(style = "border-top: 1px solid #cbd5e1; margin: 12px 0;"),
+                                     verbatimTextOutput(outputId = "InfoForDataSource")
                                    ),
                                    div(
                                      style = "background: #f0fdf4; border: 1px solid #10b981; border-left: 4px solid #10b981; padding: 20px; border-radius: 8px; margin-bottom: 20px;",

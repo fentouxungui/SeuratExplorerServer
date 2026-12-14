@@ -9,7 +9,7 @@ if (!file.exists("data_meta.rds")){
 
 launchSeuratExplorerServer(Encrypted = TRUE,
                            credentials = credentials,
-                           paramterfile = "data_meta.rds",
+                           parameterfile = "data_meta.rds",
                            TechnicianEmail = "zhangyongchao@nibs.ac.cn",
                            TechnicianName = "ZhangYongchao",
                            verbose = FALSE)

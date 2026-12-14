@@ -44,6 +44,45 @@ check_metadata <- function(parameters, supported_file_types =  c("rds", "qs2")){
   }
 }
 
+# Merge parameter changes into the metadata file that is currently on disk.
+#
+# The app works on a metadata snapshot that was read when its session started.
+# Datasets can be added or removed by the data curator while the app is open, so
+# writing that snapshot back would silently revert those changes - and the
+# revert survives a restart of the app, which is why the data page and the
+# comment board could disagree with the parameter file for good. This helper
+# applies only the edited columns of one dataset to the file as it is now, and
+# leaves every other row (added or removed by the curator) untouched.
+#
+# @param parameterfile path of the metadata (.rds) file.
+# @param reports_main,rds_path identify the row that is being edited
+#   (`Reports.main` + `Rds.path` is the stable key of a dataset).
+# @param values named list of `column = new value`; `NULL` entries are ignored.
+# @return the updated metadata data.frame, or `NULL` when the row can no longer
+#   be identified on disk (dataset removed by the curator, or ambiguous key).
+.update_parameterfile_row <- function(parameterfile, reports_main, rds_path,
+                                      values = list()) {
+  on_disk <- tryCatch(readRDS(parameterfile), error = function(e) NULL)
+  if (is.null(on_disk) || !is.data.frame(on_disk) ||
+      !all(c("Reports.main", "Rds.path") %in% names(on_disk))) {
+    return(NULL)
+  }
+  idx <- which(as.character(on_disk$Reports.main) == as.character(reports_main) &
+                 as.character(on_disk$Rds.path) == as.character(rds_path))
+  if (length(idx) != 1L) {
+    return(NULL)
+  }
+  values <- values[!vapply(values, is.null, logical(1))]
+  for (col in names(values)) {
+    if (!col %in% names(on_disk)) on_disk[[col]] <- NA
+    on_disk[[col]][idx] <- values[[col]]
+  }
+  # columns derived by check_metadata() are not part of the stored file
+  on_disk$Rds.full.path <- NULL
+  on_disk$Rds.File.size <- NULL
+  on_disk
+}
+
 prepare_reports <- function(reports_dir,
                            data_meta,
                            file_types_included = c("pdf", "tiff", "tif", "jpeg", "gif",

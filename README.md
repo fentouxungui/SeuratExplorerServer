@@ -134,6 +134,12 @@ question or report a data issue:
 - A configurable size limit (`MaxCommentsFileSize`) disables new posts
   before the CSV can grow without bound, while existing comments remain
   readable.
+- The sample filter lists **one entry per dataset**, so datasets that
+  share one file (for example several subsets of a single `merged.qs2`)
+  stay individually selectable and commentable.
+- A comment belongs to a dataset by its **full path** (`Reports.main` +
+  `Rds.path`): renaming a sample is safe, but moving or renaming the
+  data folder hides its comments (they stay in the CSV).
 
 See the **Comments / 留言与反馈** section below for the access path,
 step-by-step usage, and operational notes.
@@ -476,6 +482,58 @@ launchSeuratExplorerServer(
 )
 ```
 
+### Dataset Identity: What a Comment Is Attached To
+
+A comment is attached to **one dataset**, and the board identifies that
+dataset by its **full path** (`Reports.main` + `Rds.path`) — the same
+identity the **Dataset** page uses. This matters because `Rds.path`
+alone is often *not* unique: several datasets are commonly stored in a
+single file, for example every `merged-organ-level-*` subset of one
+`merged.qs2`, or several `*-Subset-EEC` variants of one `EECs.qs2`.
+Using the full path guarantees that **Filter by sample** and the
+**Data** selector list **one entry per dataset row**, even when several
+rows share a file.
+
+What this implies in practice:
+
+- **Renaming a sample is safe.** Changing `Sample.name` (in the app's
+  Settings, or in `parameterfile`) only changes the label; existing
+  comments stay attached.
+- **Moving or renaming data folders hides their comments.** Relocating
+  the data root, or editing `Reports.main` / `Rds.path` of an existing
+  dataset, changes the identity. Those comments are **not deleted** —
+  the rows stay in `comments.csv` — but they no longer match a dataset,
+  so the board hides them until a dataset with the old identity exists
+  again.
+- **Decide the final data location before users start commenting**, or
+  migrate the CSV as shown below.
+
+This is what the stored identity looks like (the `sample_id` column of `comments.csv`):
+
+``` text
+/srv/SeuratExplorerServer-Data/project_1/merged-organ-level/Colon/merged.qs2
+```
+
+#### Migrating comments after a data move
+
+Stop the app, map the old paths to the new ones, and rewrite only the
+`sample_id` column:
+
+``` r
+comments_file <- "/srv/SeuratExplorerServer-Data/project_1/comments.csv"
+comments <- read.csv(comments_file, stringsAsFactors = FALSE)
+old_root <- "/srv/SeuratExplorerServer-Data/project_1"
+new_root <- "/data/scRNAseq/project_1"
+comments$sample_id <- sub(paste0("^", old_root), new_root, comments$sample_id)
+write.csv(comments, comments_file, row.names = FALSE, fileEncoding = "UTF-8")
+```
+
+Comments written by earlier versions of the package store the relative
+`Rds.path` instead of the full path. Those rows are still resolved
+automatically when that path (or the sample name) belongs to exactly one
+dataset; when several datasets share the file, such a legacy comment
+cannot be attributed and is shown only under **All samples**.
+
 ### Important Notes
 
 - **Comments are not private.** Every user who can open the app can read
@@ -500,6 +558,11 @@ launchSeuratExplorerServer(
 - The board is designed for dataset discussion, not for urgent
   operational alerts. Use the technician contact or GitHub Issues for
   outages and reproducible bugs.
+- **A comment belongs to a dataset by its full path** (`Reports.main` +
+  `Rds.path`). Renaming a sample is safe, but moving or renaming the
+  data folder hides that dataset's comments (they stay in the CSV). See
+  **Dataset Identity: What a Comment Is Attached To** in the Comments
+  section.
 
 ### Feedback Channels
 
@@ -1139,6 +1202,16 @@ A: Comments are stored in a UTF-8 CSV file. By default it is
 a dedicated volume. Include it in the backup set described above. To
 reset the board, stop the app, archive or remove the CSV, and restart.
 
+### Q: Why did the comments of a dataset disappear after I moved the data?
+
+A: A comment is tied to a dataset by its **full path** (`Reports.main` +
+`Rds.path`). Moving or renaming the data folder — or editing those two
+columns in `parameterfile` — changes that identity, so the board can no
+longer match the comments and hides them; nothing is removed from
+`comments.csv`. Restore the old paths, or rewrite the `sample_id` column
+as shown in **Dataset Identity: What a Comment Is Attached To**, then
+restart the app.
+
 ### Q: Who can delete or resolve comments?
 
 A: When `Encrypted = TRUE`, only login names listed in `TechnicianUser`
@@ -1368,6 +1441,11 @@ SeuratExplorerServer 是一个用于构建单细胞转录组数据库的 R
 - 留言默认保存在 `parameterfile` 同目录下的 `comments.csv`，也可通过
   `CommentsFile` 指定位置。文件使用 UTF-8
   编码，并采用文件锁和原子写入，支持多用户同时留言。
+- **留言按“数据集的完整路径”（`Reports.main` + `Rds.path`）归属**，与 Dataset
+  页识别数据集的方式一致；因此即使多个数据集共用同一个文件（例如多个 `merged-organ-level-*` 共用一个
+  `merged.qs2`），**Filter by sample**
+  也会逐个列出。修改样本名（`Sample.name`）不影响归属；但**移动或重命名数据目录**会改变这一身份，相关留言不会被删除，只会从页面隐藏，需要时请按英文部分
+  *Dataset Identity* 一节修改 `comments.csv` 的 `sample_id`。
 - 默认单条留言最多 **2000** 字符，留言板 CSV 最大 **5
   MB**；超过大小限制后会停止接收新留言，但已有留言仍可查看。可通过
   `MaxCommentLength` 和 `MaxCommentsFileSize` 调整。

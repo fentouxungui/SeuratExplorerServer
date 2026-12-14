@@ -421,21 +421,43 @@ server <- function(input, output, session) {
         footer = NULL
       ))
     }else{
+      param_file <- getOption("SeuratExplorerServerParameterfile")
       which_data <- match(data$Path, data_meta$Rds.full.path)
-      if( !'Default.Assay' %in% colnames(data_meta)){ # for old version data.meta file, there is no Default.Assay column
-        data_meta$Default.Assay <- 'RNA'
+      if (length(which_data) != 1L || is.na(which_data)) {
+        showNotification("The opened dataset is not part of the current data source.", type = "error")
+        return(invisible(NULL))
       }
-      data_meta_new <- data_meta
-      data_meta_new$Sample.name[which_data] <- new_name
-      data_meta_new$Species[which_data] <- input$NewSpecies
-      data_meta_new$Description[which_data] <- ifelse(trimws(input$NewDescription) == "", NA, input$NewDescription)
-      data_meta_new$Default.DimensionReduction[which_data] <- input$NewDefaultReduction
-      data_meta_new$Default.ClusterResolution[which_data] <- input$NewDefaultCluster
-      data_meta_new$Default.Assay[which_data] <- input$NewDefaultAssay
-      data_meta_new$SplitOptions.MaxLevel[which_data] <- input$NewSplitMaxLevel
-      data_meta_new$Rds.full.path <- NULL
-      data_meta_new$Rds.File.size <- NULL
-      saveRDS(data_meta_new, file = getOption("SeuratExplorerServerParameterfile"))
+      # Only the edited values are written, and they are merged into the
+      # parameter file as it is *now*: the data curator may have added or
+      # removed datasets while this session was open, and writing the session
+      # snapshot back would silently revert those changes (they would stay
+      # reverted after the app is reopened, which is what made the sample filter
+      # of the comment board disagree with the parameter file).
+      data_meta_new <- .update_parameterfile_row(
+        parameterfile = param_file,
+        reports_main  = as.character(data_meta$Reports.main[which_data]),
+        rds_path      = as.character(data_meta$Rds.path[which_data]),
+        values = list(
+          Sample.name                = new_name,
+          Species                    = input$NewSpecies,
+          Description                = ifelse(trimws(input$NewDescription) == "", NA, input$NewDescription),
+          Default.DimensionReduction = input$NewDefaultReduction,
+          Default.ClusterResolution  = input$NewDefaultCluster,
+          Default.Assay              = input$NewDefaultAssay,
+          SplitOptions.MaxLevel      = input$NewSplitMaxLevel
+        )
+      )
+      if (is.null(data_meta_new)) {
+        showNotification(paste("This dataset is no longer in the parameter file",
+                               "(it was removed or moved by the data curator), so its",
+                               "settings were not saved."), type = "error")
+        refresh_comments_data_meta()
+        return(invisible(NULL))
+      }
+      saveRDS(data_meta_new, file = param_file)
+      # the comment board reads the parameter file itself, so it can apply the
+      # new sample metadata (renamed sample, new dataset) right away
+      refresh_comments_data_meta()
       # R Shiny app shows old data
       # https://stackoverflow.com/questions/37408072/r-shiny-app-shows-old-data
       p <- paste0(getwd(), "/app.R")
@@ -482,9 +504,112 @@ server <- function(input, output, session) {
     new <- load_comments(comments_file)
     if (!identical(comments(), new)) comments(new)
   }
+
+  # -------------------------------------------------------------------------
+  # Live sample list of the comment board.
+  #
+  # `data_meta` is the snapshot taken when the session started, so datasets
+  # that are added or removed afterwards never reach the board through it. The
+  # board therefore keeps its own copy of the metadata, re-validated against
+  # the files that exist on disk, and refreshes it together with the comment
+  # polling: added datasets show up and removed datasets disappear without a
+  # restart.
+  # -------------------------------------------------------------------------
+  parameterfile <- getOption("SeuratExplorerServerParameterfile")
+  # Seeded from the parameter file on disk rather than from the session snapshot,
+  # so an app that is opened (or reloaded) always lists the datasets that are in
+  # the file right now. Falls back to the snapshot only when the file cannot be
+  # read.
+  comments_data_meta <- reactiveVal({
+    live <- .read_live_sample_meta(
+      parameterfile = parameterfile,
+      supported_file_types = getOption("SeuratExplorerServerSupportedFiles", c("rds", "qs2"))
+    )
+    if (is.null(live)) data_meta else live
+  })
+
+  # Re-read the parameter file; returns TRUE when the sample list changed.
+  # Unreadable metadata (e.g. the file is being rewritten) keeps the previous
+  # list, so a transient error never empties the board.
+  refresh_comments_data_meta <- function() {
+    meta <- .read_live_sample_meta(
+      parameterfile = parameterfile,
+      supported_file_types = getOption("SeuratExplorerServerSupportedFiles", c("rds", "qs2"))
+    )
+    if (is.null(meta)) return(invisible(FALSE))
+    changed <- !identical(comments_data_meta(), meta)
+    if (changed) comments_data_meta(meta)
+    invisible(changed)
+  }
+
+  # Which metadata file the app is actually reading, and what it contains.
+  # This makes "I edited the parameter file but the app does not show it"
+  # diagnosable: the curator can compare the path printed here with the file
+  # they edited (a deployed app often keeps its own copy of the metadata next to
+  # its app.R, and a relative path is resolved against that directory).
+  output$InfoForDataSource <- renderText({
+    meta <- comments_data_meta()   # same source as the sample filter
+    stamp <- tryCatch(format(file.mtime(parameterfile), "%Y-%m-%d %H:%M:%S"),
+                      error = function(e) "unknown", warning = function(w) "unknown")
+    if (is.null(meta)) {
+      return(paste0("Metadata file: ", parameterfile,
+                    "\nCould not be read. Please contact the technician."))
+    }
+    found <- if (nrow(meta) == 0) 0L else sum(file.exists(file.path(meta$Reports.main, meta$Rds.path)))
+    paste0(
+      "Metadata file: ", parameterfile, "\n",
+      "Datasets listed: ", nrow(meta), "\n",
+      "Data files found: ", found, " of ", nrow(meta), "\n",
+      "Metadata updated: ", stamp
+    )
+  })
+
+  # One id per dataset row (`Rds.full.path`, the same identity the data page
+  # uses), plus the raw `Rds.path` / sample name, which are still needed to
+  # resolve comments written by older versions.
+  live_samples <- reactive({
+    meta <- comments_data_meta()
+    if (is.null(meta) || nrow(meta) == 0) {
+      return(list(ids = character(), rds_paths = character(), labels = character()))
+    }
+    full <- if ("Rds.full.path" %in% names(meta)) {
+      as.character(meta$Rds.full.path)
+    } else {
+      paste(as.character(meta$Reports.main), as.character(meta$Rds.path), sep = "/")
+    }
+    list(
+      ids = .sample_ids(full, meta$Rds.path, meta$Sample.name),
+      rds_paths = .normalize_sample_id(meta$Rds.path),
+      labels = .normalize_sample_id(meta$Sample.name)
+    )
+  })
+
+  # Logical vector: is each comment still attached to an available dataset?
+  # Comments written by older versions store `Rds.path`; when several datasets
+  # share that file they cannot be attributed to one of them, so they stay
+  # visible instead of being hidden.
+  comments_on_live_data <- reactive({
+    df <- comments()
+    if (is.null(df) || nrow(df) == 0) return(logical())
+    if (is.null(comments_data_meta())) return(rep(TRUE, nrow(df)))
+    live <- live_samples()
+    resolved <- .resolve_sample_ids(df$sample_id, live$ids, live$rds_paths, live$labels)
+    !nzchar(.normalize_sample_id(df$sample_id)) | !is.na(resolved$id) | resolved$n > 1L
+  })
+
+  # Comments preserved on disk but hidden because their dataset was removed.
+  hidden_comment_count <- reactive({
+    df <- comments()
+    keep <- comments_on_live_data()
+    if (is.null(df) || nrow(df) == 0 || length(keep) != nrow(df)) return(0L)
+    sum(!keep & !(df$deleted %in% TRUE))
+  })
+
   observe({
     invalidateLater(30000)
     reload_comments()
+    # the data curator may have added or removed datasets in the meantime
+    refresh_comments_data_meta()
   })
 
   current_user <- reactive({
@@ -511,14 +636,29 @@ server <- function(input, output, session) {
   output$comments_full <- comments_board_full
   outputOptions(output, "comments_full", suspendWhenHidden = FALSE)
 
-  # stable id (Rds.path) -> sample name lookup
+  # dataset id -> label lookup, built from the live sample list.
+  # Every dataset row gets its own option: the id is the full path, because
+  # several datasets are commonly stored in one file and a select input collapses
+  # duplicate values (that is why the filter used to list fewer datasets than the
+  # data page).
   sample_choices <- reactive({
-    stats::setNames(data_meta$Rds.path, data_meta$Sample.name)
+    live <- live_samples()
+    keep <- nzchar(live$ids)
+    ids <- live$ids[keep]
+    labs <- live$labels[keep]
+    labs[!nzchar(labs)] <- ids[!nzchar(labs)]
+    # duplicate labels would make one of the options unreachable in the select
+    labs <- make.unique(labs, sep = " #")
+    stats::setNames(ids, labs)
   })
 
   sample_name_of <- function(sample_id) {
-    m <- match(sample_id, data_meta$Rds.path)
-    ifelse(is.na(m), sample_id, data_meta$Sample.name[m])
+    live <- live_samples()
+    resolved <- .resolve_sample_ids(sample_id, live$ids, live$rds_paths, live$labels)
+    lab <- live$labels[match(resolved$id, live$ids)]
+    raw <- .normalize_sample_id(sample_id)
+    lab[is.na(lab) | !nzchar(lab)] <- raw[is.na(lab) | !nzchar(lab)]
+    lab
   }
 
   comment_display_name <- function(user_id, user_id_optional) {
@@ -557,14 +697,37 @@ server <- function(input, output, session) {
 
   output$comment_filter_ui <- renderUI({
     choices <- c("All samples" = "All", sample_choices())
-    selectInput("comment_filter", "Filter by sample:", choices = choices, selected = "All", width = "100%")
+    # keep the current selection when its dataset is still available, so the
+    # periodic refresh does not reset the filter for the user
+    sel <- "All"
+    cur <- shiny::isolate(input$comment_filter)
+    if (!is.null(cur) && nzchar(cur) && cur %in% unname(choices)) sel <- cur
+    hidden <- hidden_comment_count()
+    tagList(
+      selectInput("comment_filter", "Filter by sample:", choices = choices, selected = sel, width = "100%"),
+      if (hidden > 0) div(
+        style = "color: #B45309; font-size: 12px; margin-top: -8px; margin-bottom: 8px;",
+        icon("eye-slash"),
+        paste0(" ", hidden, " comment(s) of removed datasets are hidden.")
+      )
+    )
   })
 
   output$comment_sample_ui <- renderUI({
     choices <- sample_choices()
+    if (length(choices) == 0) {
+      return(div(
+        style = "color: #B45309; font-size: 12px; padding-top: 6px;",
+        icon("exclamation-triangle"), " No dataset available, commenting is disabled."
+      ))
+    }
     sel <- NULL
+    cur <- shiny::isolate(input$comment_sample)
+    if (!is.null(cur) && nzchar(cur) && cur %in% unname(choices)) {
+      sel <- cur
+    }
     cur <- data$Name
-    if (!is.null(cur) && cur %in% names(choices)) {
+    if (is.null(sel) && !is.null(cur) && cur %in% names(choices)) {
       sel <- unname(choices[cur])
     }
     selectInput("comment_sample", "Data:", choices = choices, selected = sel, width = "100%")
@@ -573,10 +736,16 @@ server <- function(input, output, session) {
   filtered_comments <- reactive({
     df <- comments()
     if (is.null(df) || nrow(df) == 0) return(df)
-    df <- df[!(df$deleted %in% TRUE), , drop = FALSE]
+    keep <- comments_on_live_data()
+    if (length(keep) != nrow(df)) keep <- rep(TRUE, nrow(df))
+    # `keep` hides the comments of datasets that are no longer part of the
+    # data source; the rows stay on disk and reappear if the dataset returns
+    df <- df[!(df$deleted %in% TRUE) & keep, , drop = FALSE]
     f <- input$comment_filter
     if (!is.null(f) && nzchar(f) && f != "All") {
-      df <- df[df$sample_id %in% f, , drop = FALSE]
+      live <- live_samples()
+      resolved <- .resolve_sample_ids(df$sample_id, live$ids, live$rds_paths, live$labels)
+      df <- df[!is.na(resolved$id) & resolved$id == f, , drop = FALSE]
     }
     df
   })
@@ -734,8 +903,10 @@ server <- function(input, output, session) {
       return(NULL)
     }
     sample_id <- input$comment_sample
-    if (is.null(sample_id) || !nzchar(sample_id)) {
-      showNotification("Please select a dataset.", type = "error")
+    # the dataset may have been removed since the selector was rendered
+    if (is.null(sample_id) || !nzchar(sample_id) ||
+        !(sample_id %in% unname(sample_choices()))) {
+      showNotification("Please select a dataset that is currently available.", type = "error")
       return(NULL)
     }
     realname <- input$comment_realname
