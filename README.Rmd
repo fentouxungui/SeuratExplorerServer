@@ -28,7 +28,7 @@ cat('<img src="icons/svg/hex-sand-server.svg" height="140" align="right" alt="Se
 ```
 
 <!-- badges: start -->
-[![](https://img.shields.io/badge/devel%20version-0.1.10-rossellhayes.svg)](https://github.com/fentouxungui/SeuratExplorerServer)
+[![](https://img.shields.io/badge/devel%20version-0.1.11-rossellhayes.svg)](https://github.com/fentouxungui/SeuratExplorerServer)
 [![](https://img.shields.io/github/languages/code-size/fentouxungui/SeuratExplorerServer.svg)](https://github.com/fentouxungui/SeuratExplorerServer)
 [![](https://img.shields.io/github/last-commit/fentouxungui/SeuratExplorerServer?label=last%20commit)](https://github.com/fentouxungui/SeuratExplorerServer/commits/main)
 [![](https://img.shields.io/github/stars/fentouxungui/SeuratExplorerServer?label=stars)](https://github.com/fentouxungui/SeuratExplorerServer/stargazers)
@@ -139,12 +139,15 @@ Set default parameters for each dataset:
 
 All interactive visualization features from SeuratExplorer are included:
 
-- 8 plot types (Dimensional reduction, Feature plot, Violin, Dot plot, Heatmap, etc.)
-- DEGs analysis and marker discovery
+- 8 plot types (Dimensional reduction, Feature plot, Violin, Dot plot, Heatmap, Cell Percentage, Ridge Plot, etc.) with the latest collapsible **Data Selection** / **Plot Options** layout and hover parameter explanations
+- **Plot styles** for DimPlot and FeaturePlot (Standard axes and Minimal arrow axes), merged per-gene colorbars for split FeaturePlots, and the regrouped Violin / Dot Plot / Heatmap / Ridge Plot controls (including legend position, cluster/feature ordering, colour limits and grouped-bar Cell Percentage style)
+- DEGs analysis and marker discovery (Cluster Markers, Conserved Markers, Two-group DEGs and Sample-level pseudobulk DEGs)
 - Feature correlation and summary statistics
 - Multi-assay support (scRNA-seq, scATAC-seq, spatial, CITE-seq)
 - Publication-ready vector PDF downloads, sized to match the on-screen figure
-- Loaded-dataset status in the dashboard header (sample name, cells, features, assay, modification count)
+- Loaded-dataset status in the dashboard header (sample name, cells, features, assay, modification count), vertically centred and shared with SeuratExplorer through `SeuratExplorer::explorer_header_status_item()` / `explorer_header_status_ui()`
+- Shared header helpers (`SeuratExplorer::explorer_header_status_item()`, `explorer_header_status_ui()` and `explorer_github_menu_ui()`) keep the header status and GitHub menu identical to SeuratExplorer
+- Search Features table with aligned columns and full-table CSV/Excel export, Cell Metadata with a Copy-style Download button, and a single page scrollbar (dialogs and progress modals no longer flash a second scrollbar slot)
 - The **Export Data** page is hidden by default on the server, because it allows downloading the full Seurat object; enable it per app with `EnableObjectExport = TRUE`
 
 All pages are documented in the SeuratExplorer README: <https://github.com/fentouxungui/SeuratExplorer#introduction>. That page is the single source of truth for the shared interface (plot pages, **DEGs** and the conserved-marker, two-group and sample-level (pseudobulk) tests, top expressed features, feature summary, correlation and the annotation tools), so this README only covers what the server adds on top of them.
@@ -167,7 +170,7 @@ Experience the full functionality of SeuratExplorerServer:
 | **R** | R (>= 3.5.0) |
 | **Shiny Server** | Required for a production deployment; optional for local testing. Install from [posit.co/download/shiny-server](https://posit.co/download/shiny-server/) |
 | **Seurat** | Used to read and process the Seurat objects |
-| **SeuratExplorer** | Provides the interactive analysis modules; install it from GitHub before installing this package |
+| **SeuratExplorer** | Provides the interactive analysis modules and shared header helpers/styles; install the latest version (>= 0.1.13) from GitHub before installing this package |
 | **Write access** | The Shiny process must be able to write the comment CSV, the `www/reports/` directory, and the metadata file when Settings are saved |
 
 ### R Package Dependencies
@@ -181,7 +184,7 @@ Experience the full functionality of SeuratExplorerServer:
 | `shinycssloaders` | Loading indicators for long-running outputs |
 | `shinymanager` | Optional password protection |
 | `Seurat`, `SeuratObject` | Single-cell object handling |
-| `SeuratExplorer` | Plotting and analysis modules |
+| `SeuratExplorer` | Plotting and analysis modules plus shared header helpers and global styles (>= 0.1.13) |
 | `htmltools` | HTML UI components |
 | `filelock` | Safe concurrent writes to the comment CSV |
 | `plyr`, `stats`, `utils` | Data manipulation and helper utilities |
@@ -823,7 +826,7 @@ knitr::include_graphics("inst/extdata/www/settings.png")
 | R | >= 3.5.0 | Required |
 | Shiny Server | Latest | For deployment; local `runApp()` is supported for testing |
 | Seurat | >= 4.0.0 | Core dependency |
-| SeuratExplorer | >= 0.1.0 | Core dependency; install from GitHub |
+| SeuratExplorer | >= 0.1.13 | Core dependency; install from GitHub (provides shared header helpers and styles) |
 | shinymanager | Latest | Optional password protection |
 | filelock | Latest | Required for safe concurrent comment writes |
 | qs2 | Optional | Needed only when loading `.qs2` Seurat objects |
@@ -1067,7 +1070,7 @@ A: Yes. The UI is defined in `R/ui.R` and the server logic in `R/server.R`; fork
 
 ## Version History
 
-The current development version is **0.1.10** (see `DESCRIPTION`). The package does not keep a separate `NEWS.md`; the authoritative history is the GitHub tag and commit history:
+The current development version is **0.1.11** (see `DESCRIPTION`). The package does not keep a separate `NEWS.md`; the authoritative history is the GitHub tag and commit history:
 
 - [Tags](https://github.com/fentouxungui/SeuratExplorerServer/tags)
 - [Commits](https://github.com/fentouxungui/SeuratExplorerServer/commits/main)
@@ -1080,6 +1083,7 @@ Highlights of the current `0.1.x` series include:
 - Configurable **PDF DPI** and an opt-in **Export Data** page.
 - Multi-dataset switching, encrypted access, and per-dataset initialization settings.
 - UI accessibility, contrast, touch-target, and responsive-layout improvements.
+- Header status and GitHub menu shared with SeuratExplorer via exported helpers, plus the latest SeuratExplorer plot UI, table and modal/scrollbar fixes inherited through `SeuratExplorer (>= 0.1.13)`.
 - Optional `.qs2` support alongside `.rds`.
 
 Because the package is still pre-1.0, minor releases may change function arguments or UI behavior. Pin a commit or tag in production deployments and read the commit history before upgrading.
@@ -1126,7 +1130,7 @@ If you use SeuratExplorerServer in your research, please cite:
   author = {Zhang, Yongchao},
   year = {2025},
   url = {https://github.com/fentouxungui/SeuratExplorerServer},
-  note = {R package version 0.1.10}
+  note = {R package version 0.1.11}
 }
 ```
 

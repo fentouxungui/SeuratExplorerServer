@@ -7,7 +7,7 @@
 
 <!-- badges: start -->
 
-[![](https://img.shields.io/badge/devel%20version-0.1.10-rossellhayes.svg)](https://github.com/fentouxungui/SeuratExplorerServer)
+[![](https://img.shields.io/badge/devel%20version-0.1.11-rossellhayes.svg)](https://github.com/fentouxungui/SeuratExplorerServer)
 [![](https://img.shields.io/github/languages/code-size/fentouxungui/SeuratExplorerServer.svg)](https://github.com/fentouxungui/SeuratExplorerServer)
 [![](https://img.shields.io/github/last-commit/fentouxungui/SeuratExplorerServer?label=last%20commit)](https://github.com/fentouxungui/SeuratExplorerServer/commits/main)
 [![](https://img.shields.io/github/stars/fentouxungui/SeuratExplorerServer?label=stars)](https://github.com/fentouxungui/SeuratExplorerServer/stargazers)
@@ -160,14 +160,33 @@ Set default parameters for each dataset:
 All interactive visualization features from SeuratExplorer are included:
 
 - 8 plot types (Dimensional reduction, Feature plot, Violin, Dot plot,
-  Heatmap, etc.)
-- DEGs analysis and marker discovery
+  Heatmap, Cell Percentage, Ridge Plot, etc.) with the latest
+  collapsible **Data Selection** / **Plot Options** layout and hover
+  parameter explanations
+- **Plot styles** for DimPlot and FeaturePlot (Standard axes and Minimal
+  arrow axes), merged per-gene colorbars for split FeaturePlots, and the
+  regrouped Violin / Dot Plot / Heatmap / Ridge Plot controls (including
+  legend position, cluster/feature ordering, colour limits and
+  grouped-bar Cell Percentage style)
+- DEGs analysis and marker discovery (Cluster Markers, Conserved
+  Markers, Two-group DEGs and Sample-level pseudobulk DEGs)
 - Feature correlation and summary statistics
 - Multi-assay support (scRNA-seq, scATAC-seq, spatial, CITE-seq)
 - Publication-ready vector PDF downloads, sized to match the on-screen
   figure
 - Loaded-dataset status in the dashboard header (sample name, cells,
-  features, assay, modification count)
+  features, assay, modification count), vertically centred and shared
+  with SeuratExplorer through
+  `SeuratExplorer::explorer_header_status_item()` /
+  `explorer_header_status_ui()`
+- Shared header helpers
+  (`SeuratExplorer::explorer_header_status_item()`,
+  `explorer_header_status_ui()` and `explorer_github_menu_ui()`) keep
+  the header status and GitHub menu identical to SeuratExplorer
+- Search Features table with aligned columns and full-table CSV/Excel
+  export, Cell Metadata with a Copy-style Download button, and a single
+  page scrollbar (dialogs and progress modals no longer flash a second
+  scrollbar slot)
 - The **Export Data** page is hidden by default on the server, because
   it allows downloading the full Seurat object; enable it per app with
   `EnableObjectExport = TRUE`
@@ -199,7 +218,7 @@ Database](http://netinfo.nibs.ac.cn:666/SeuratExplorerServer-Index/)**
 | **R** | R (\>= 3.5.0) |
 | **Shiny Server** | Required for a production deployment; optional for local testing. Install from [posit.co/download/shiny-server](https://posit.co/download/shiny-server/) |
 | **Seurat** | Used to read and process the Seurat objects |
-| **SeuratExplorer** | Provides the interactive analysis modules; install it from GitHub before installing this package |
+| **SeuratExplorer** | Provides the interactive analysis modules and shared header helpers/styles; install the latest version (\>= 0.1.13) from GitHub before installing this package |
 | **Write access** | The Shiny process must be able to write the comment CSV, the `www/reports/` directory, and the metadata file when Settings are saved |
 
 ### R Package Dependencies
@@ -215,7 +234,7 @@ installed from GitHub before this package:
 | `shinycssloaders` | Loading indicators for long-running outputs |
 | `shinymanager` | Optional password protection |
 | `Seurat`, `SeuratObject` | Single-cell object handling |
-| `SeuratExplorer` | Plotting and analysis modules |
+| `SeuratExplorer` | Plotting and analysis modules plus shared header helpers and global styles (\>= 0.1.13) |
 | `htmltools` | HTML UI components |
 | `filelock` | Safe concurrent writes to the comment CSV |
 | `plyr`, `stats`, `utils` | Data manipulation and helper utilities |
@@ -496,7 +515,7 @@ rows share a file.
 
 What this implies in practice:
 
-- **Renaming a sample is safe.** Changing `Sample.name` (in the app's
+- **Renaming a sample is safe.** Changing `Sample.name` (in the app’s
   Settings, or in `parameterfile`) only changes the label; existing
   comments stay attached.
 - **Moving or renaming data folders hides their comments.** Relocating
@@ -508,7 +527,8 @@ What this implies in practice:
 - **Decide the final data location before users start commenting**, or
   migrate the CSV as shown below.
 
-This is what the stored identity looks like (the `sample_id` column of `comments.csv`):
+This is what the stored identity looks like (the `sample_id` column of
+`comments.csv`):
 
 ``` text
 /srv/SeuratExplorerServer-Data/project_1/merged-organ-level/Colon/merged.qs2
@@ -560,7 +580,7 @@ cannot be attributed and is shown only under **All samples**.
   outages and reproducible bugs.
 - **A comment belongs to a dataset by its full path** (`Reports.main` +
   `Rds.path`). Renaming a sample is safe, but moving or renaming the
-  data folder hides that dataset's comments (they stay in the CSV). See
+  data folder hides that dataset’s comments (they stay in the CSV). See
   **Dataset Identity: What a Comment Is Attached To** in the Comments
   section.
 
@@ -972,7 +992,7 @@ Customize default parameters for each dataset
 | R | \>= 3.5.0 | Required |
 | Shiny Server | Latest | For deployment; local `runApp()` is supported for testing |
 | Seurat | \>= 4.0.0 | Core dependency |
-| SeuratExplorer | \>= 0.1.0 | Core dependency; install from GitHub |
+| SeuratExplorer | \>= 0.1.13 | Core dependency; install from GitHub (provides shared header helpers and styles) |
 | shinymanager | Latest | Optional password protection |
 | filelock | Latest | Required for safe concurrent comment writes |
 | qs2 | Optional | Needed only when loading `.qs2` Seurat objects |
@@ -1277,7 +1297,7 @@ branch so upstream updates remain easy to merge.
 
 ## Version History
 
-The current development version is **0.1.10** (see `DESCRIPTION`). The
+The current development version is **0.1.11** (see `DESCRIPTION`). The
 package does not keep a separate `NEWS.md`; the authoritative history is
 the GitHub tag and commit history:
 
@@ -1297,6 +1317,9 @@ Highlights of the current `0.1.x` series include:
   initialization settings.
 - UI accessibility, contrast, touch-target, and responsive-layout
   improvements.
+- Header status and GitHub menu shared with SeuratExplorer via exported
+  helpers, plus the latest SeuratExplorer plot UI, table and
+  modal/scrollbar fixes inherited through `SeuratExplorer (>= 0.1.13)`.
 - Optional `.qs2` support alongside `.rds`.
 
 Because the package is still pre-1.0, minor releases may change function
@@ -1353,7 +1376,7 @@ If you use SeuratExplorerServer in your research, please cite:
   author = {Zhang, Yongchao},
   year = {2025},
   url = {https://github.com/fentouxungui/SeuratExplorerServer},
-  note = {R package version 0.1.10}
+  note = {R package version 0.1.11}
 }
 ```
 
@@ -1441,9 +1464,10 @@ SeuratExplorerServer 是一个用于构建单细胞转录组数据库的 R
 - 留言默认保存在 `parameterfile` 同目录下的 `comments.csv`，也可通过
   `CommentsFile` 指定位置。文件使用 UTF-8
   编码，并采用文件锁和原子写入，支持多用户同时留言。
-- **留言按“数据集的完整路径”（`Reports.main` + `Rds.path`）归属**，与 Dataset
-  页识别数据集的方式一致；因此即使多个数据集共用同一个文件（例如多个 `merged-organ-level-*` 共用一个
-  `merged.qs2`），**Filter by sample**
+- **留言按“数据集的完整路径”（`Reports.main` + `Rds.path`）归属**，与
+  Dataset
+  页识别数据集的方式一致；因此即使多个数据集共用同一个文件（例如多个
+  `merged-organ-level-*` 共用一个 `merged.qs2`），**Filter by sample**
   也会逐个列出。修改样本名（`Sample.name`）不影响归属；但**移动或重命名数据目录**会改变这一身份，相关留言不会被删除，只会从页面隐藏，需要时请按英文部分
   *Dataset Identity* 一节修改 `comments.csv` 的 `sample_id`。
 - 默认单条留言最多 **2000** 字符，留言板 CSV 最大 **5

@@ -17,14 +17,6 @@
 #' @return shiny UI
 #'
 ui <-  function(Encrypted.app, TechnicianEmail = "zhangyongchao@nibs.ac.cn", TechnicianName = "Zhang Yongchao"){
-  # shinydashboard::notificationItem: the default function can not open link
-  # to make a new function: refer to: https://forum.posit.co/t/shinydashboard-notification-item-with-link-in-new-tab/37580/2
-  notificationItemWithAttr <- function(text, icon = shiny::icon("warning"), status = "success", href = NULL, ...) {
-    if (is.null(href)){href <- "#"}
-    icon <- tagAppendAttributes(icon, class = paste0("text-", status))
-    tags$li(a(href = href, icon, text, ...))
-  }
-
   # Reusable styled section box (colored border + icon header + body), to avoid
   # duplicating the same markup for every page section.
   section_box <- function(title, icon_name = NULL, color = "#3b82f6", ...) {
@@ -69,14 +61,12 @@ ui <-  function(Encrypted.app, TechnicianEmail = "zhangyongchao@nibs.ac.cn", Tec
   }
 
   # Header ----
+  # Header status and GitHub menu are shared with SeuratExplorer via exported
+  # helpers so both packages use the same markup and shared CSS classes.
   header = shinydashboard::dashboardHeader(
     title = p(strong(em("SeuratExplorer Server")), style = "margin: 0;"),
-    # Compact dataset status (mirrors the header of SeuratExplorer)
-    tags$li(class = "dropdown", uiOutput("header_status")),
-    # Dropdown menu for R package on github page
-    shinydashboard::dropdownMenu(type = "notifications", icon = icon("github"), headerText = "R packages on Github:",
-                 notificationItemWithAttr(icon = icon("github"), status = "info", text = "SeuratExplorer", href = "https://github.com/fentouxungui/SeuratExplorer", target = "_blank"),
-                 notificationItemWithAttr(icon = icon("github"), status = "info", text = "SeuratExplorerServer", href = "https://github.com/fentouxungui/SeuratExplorerServer", target = "_blank")))
+    SeuratExplorer::explorer_header_status_item(),
+    SeuratExplorer::explorer_github_menu_ui())
 
   # Sidebar ----
   # Keep each sidebarMenu as a direct child of dashboardSidebar, matching

@@ -180,21 +180,19 @@ server <- function(input, output, session) {
   # the Seurat object's project name.
   output$header_status <- renderUI({
     if (is.null(data$obj)) {
-      return(tags$span(style = "color: #dfe6ec; font-size: 12px; padding-left: 10px; display: inline-block; max-width: 42vw; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; white-space: nowrap;",
-                       "No dataset loaded"))
+      return(SeuratExplorer::explorer_header_status_ui())
     }
     label <- data$Name
     if (is.null(label) || !nzchar(label)) {
       label <- tryCatch(data$obj@project.name, error = function(e) NULL)
     }
     if (is.null(label) || !nzchar(label)) label <- "Seurat object"
-    tags$span(
-      style = "color: #eaf2f8; font-size: 12px; padding-left: 10px; white-space: nowrap; display: inline-block; max-width: 42vw; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;",
-      tags$b(label), " · ",
-      format(ncol(data$obj), big.mark = ","), " cells · ",
-      format(nrow(data$obj), big.mark = ","), " features · ",
-      "assay ", tags$b(tryCatch(SeuratObject::DefaultAssay(data$obj), error = function(e) "-")),
-      " · modified ", tags$b(if (is.null(data$version)) 0L else data$version)
+    SeuratExplorer::explorer_header_status_ui(
+      label = label,
+      cells = ncol(data$obj),
+      features = nrow(data$obj),
+      assay = tryCatch(SeuratObject::DefaultAssay(data$obj), error = function(e) "-"),
+      modified = if (is.null(data$version)) 0L else data$version
     )
   })
 
