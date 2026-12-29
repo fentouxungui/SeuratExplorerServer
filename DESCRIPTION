@@ -19,7 +19,7 @@ Imports:
     shinyjs,
     DT,
     shinycssloaders,
-    SeuratExplorer (>= 0.1.13),
+    SeuratExplorer (>= 0.1.14),
     shinymanager,
     Seurat,
     htmltools,
